@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.amr.cocassistant/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.amr.cocassistant/.MainActivity
+TotalTime: 520
+WaitTime: 530
+Complete

@@ -1,0 +1,2 @@
+package=com.instinct.v2fun
+activity=com.instinct.v2fun.MainActivity

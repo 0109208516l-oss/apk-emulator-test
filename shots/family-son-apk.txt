@@ -1,0 +1,2 @@
+package=com.familyguard.child
+activity=com.familyguard.child.SetupActivity

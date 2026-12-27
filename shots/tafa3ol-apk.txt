@@ -1,0 +1,2 @@
+package=com.instinct.engagementdemo
+activity=com.instinct.engagementdemo.MainActivity

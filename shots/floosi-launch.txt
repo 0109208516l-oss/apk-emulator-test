@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.amr.flousy/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.amr.flousy/.MainActivity
+TotalTime: 650
+WaitTime: 650
+Complete

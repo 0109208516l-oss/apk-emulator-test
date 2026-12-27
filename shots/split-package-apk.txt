@@ -1,0 +1,2 @@
+package=com.hazem.quota
+activity=com.hazem.quota.MainActivity

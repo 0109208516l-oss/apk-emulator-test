@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.amr.bgmonitor/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.amr.bgmonitor/.MainActivity
+TotalTime: 452
+WaitTime: 456
+Complete

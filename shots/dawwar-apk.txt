@@ -1,0 +1,2 @@
+package=com.amr.dawwar
+activity=com.amr.dawwar.MainActivity

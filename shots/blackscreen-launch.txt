@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.manhazem.blackscreen/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.manhazem.blackscreen/.MainActivity
+TotalTime: 1172
+WaitTime: 1174
+Complete

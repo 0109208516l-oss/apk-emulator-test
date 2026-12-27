@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.amrbuild.builder/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.amrbuild.builder/.MainActivity
+TotalTime: 906
+WaitTime: 908
+Complete

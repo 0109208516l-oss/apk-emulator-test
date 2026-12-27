@@ -1,0 +1,2 @@
+package=com.teamgames.app
+activity=com.teamgames.app.MainActivity

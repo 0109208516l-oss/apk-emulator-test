@@ -1,0 +1,2 @@
+package=com.manhazem.blackscreen
+activity=com.manhazem.blackscreen.MainActivity

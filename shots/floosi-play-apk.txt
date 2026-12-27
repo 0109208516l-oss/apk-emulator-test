@@ -1,0 +1,2 @@
+package=com.amr.flousy.co
+activity=com.amr.flousy.co.MainActivity

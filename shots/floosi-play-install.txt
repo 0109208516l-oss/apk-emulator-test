@@ -1,0 +1,2 @@
+Performing Streamed Install
+adb: failed to install /tmp/apk-floosi-play.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.amr.flousy.co signatures do not match previously installed version; ignoring!]

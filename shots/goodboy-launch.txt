@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.goodboy.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.goodboy.app/.MainActivity
+TotalTime: 894
+WaitTime: 898
+Complete

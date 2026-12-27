@@ -1,0 +1,2 @@
+package=com.amr.waweb
+activity=com.amr.waweb.MainActivity

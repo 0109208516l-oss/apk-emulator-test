@@ -1,0 +1,2 @@
+package=com.amr.videodl
+activity=com.amr.videodl.MainActivity

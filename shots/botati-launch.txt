@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.amr.bots/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.amr.bots/.MainActivity
+TotalTime: 503
+WaitTime: 512
+Complete

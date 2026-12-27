@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.instinct.v2fun/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.instinct.v2fun/.MainActivity
+TotalTime: 885
+WaitTime: 887
+Complete

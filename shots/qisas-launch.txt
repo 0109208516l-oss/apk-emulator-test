@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.man.stories/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.man.stories/.MainActivity
+TotalTime: 570
+WaitTime: 573
+Complete

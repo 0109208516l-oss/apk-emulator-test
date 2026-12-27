@@ -1,0 +1,2 @@
+package=com.amrbuild.builder
+activity=com.amrbuild.builder.MainActivity

@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.amr.videodl/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.amr.videodl/.MainActivity
+TotalTime: 600
+WaitTime: 602
+Complete

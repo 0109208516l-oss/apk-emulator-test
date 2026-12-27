@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.teamgames.admin/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.teamgames.admin/.MainActivity
+TotalTime: 500
+WaitTime: 503
+Complete

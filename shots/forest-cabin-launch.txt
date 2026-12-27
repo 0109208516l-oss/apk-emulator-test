@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.instinct.cabin/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.instinct.cabin/.MainActivity
+TotalTime: 626
+WaitTime: 629
+Complete

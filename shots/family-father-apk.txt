@@ -1,0 +1,2 @@
+package=com.familyguard.parent
+activity=com.familyguard.parent.MainActivity

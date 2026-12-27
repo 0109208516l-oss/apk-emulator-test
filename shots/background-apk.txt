@@ -1,0 +1,2 @@
+package=com.amr.bgmonitor
+activity=com.amr.bgmonitor.MainActivity

@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.amrai.aimlab/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.amrai.aimlab/.MainActivity
+TotalTime: 1502
+WaitTime: 1504
+Complete

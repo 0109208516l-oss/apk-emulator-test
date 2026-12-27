@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.instinct.engagementdemo/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.instinct.engagementdemo/.MainActivity
+TotalTime: 448
+WaitTime: 449
+Complete

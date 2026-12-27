@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.hazem.quota/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hazem.quota/.MainActivity
+TotalTime: 530
+WaitTime: 533
+Complete

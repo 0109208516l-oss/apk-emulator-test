@@ -1,0 +1,2 @@
+package=com.amr.cocassistant
+activity=com.amr.cocassistant.MainActivity

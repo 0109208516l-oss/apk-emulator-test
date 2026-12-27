@@ -1,0 +1,2 @@
+package=com.goodboy.app
+activity=com.goodboy.app.MainActivity

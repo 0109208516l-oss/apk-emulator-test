@@ -1,0 +1,2 @@
+package=com.man.stories
+activity=com.man.stories.MainActivity

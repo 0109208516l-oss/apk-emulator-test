@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.familyguard.child/.SetupActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.familyguard.child/.SetupActivity
+TotalTime: 633
+WaitTime: 636
+Complete
