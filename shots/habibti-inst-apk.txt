@@ -1,0 +1,2 @@
+package=com.amr.habibti
+activity=com.amr.habibti.MainActivity
