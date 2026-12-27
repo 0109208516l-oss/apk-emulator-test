@@ -2,6 +2,6 @@ Starting: Intent { cmp=com.instinct.quran2/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.instinct.quran2/.MainActivity
-TotalTime: 1124
-WaitTime: 1126
+TotalTime: 2235
+WaitTime: 2239
 Complete
