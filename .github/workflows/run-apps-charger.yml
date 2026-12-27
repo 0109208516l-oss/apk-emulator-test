@@ -1,0 +1,186 @@
+name: cash-charger-proof
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_id:
+        description: "drive file id of the apk"
+        required: true
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install gdown
+        run: pip install --quiet gdown
+      - name: enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: proof
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          APK_ID: ${{ github.event.inputs.apk_id }}
+          STAR: '\u2605'
+          WATCH: '\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u0631\u0627\u0642\u0628\u0629'
+          ADD: '\u0625\u0636\u0627\u0641\u0629 \u0642\u0627\u0639\u062f\u0629'
+          CHG: '\u0627\u0644\u0634\u0627\u062d\u0646 \u064a\u062a\u0648\u0635\u0644'
+          VIB: '\u0627\u0647\u062a\u0632\u0627\u0632'
+          SAVE: '\u062d\u0641\u0638 \u0627\u0644\u0642\u0627\u0639\u062f\u0629'
+          CLOSE: '\u0642\u0641\u0644'
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: |
+            set -uo pipefail
+            export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+            PKG=com.manhazem.felousy.beta
+            mkdir -p shots
+            adb wait-for-device
+            for _ in $(seq 1 60); do
+              b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              [ "$b" = "1" ] && break
+              sleep 3
+            done
+            echo "boot=$b sdk=$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
+            adb shell input keyevent 82 >/dev/null 2>&1 || true
+            adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+            for s in window_animation_scale transition_animation_scale animator_duration_scale; do
+              adb shell settings put global "$s" 0 >/dev/null 2>&1 || true
+            done
+
+            echo "== download apk $APK_ID"
+            gdown "https://drive.google.com/uc?id=$APK_ID&export=download" -O /tmp/app.apk >/dev/null 2>&1
+            echo "bytes=$(stat -c %s /tmp/app.apk 2>/dev/null) head=$(head -c 2 /tmp/app.apk)"
+            adb install -r -g /tmp/app.apk > shots/proof-0-install.txt 2>&1
+            tail -3 shots/proof-0-install.txt
+            adb shell dumpsys package $PKG | grep -E "granted=true" | head -14 > shots/proof-0-perms.txt 2>&1
+            adb logcat -c >/dev/null 2>&1 || true
+            adb shell am start -W -n $PKG/com.manhazem.felousy.MainActivity > shots/proof-0-launch.txt 2>&1
+            sleep 12
+            adb exec-out screencap -p > shots/proof-1-home.png
+
+            coords() {
+              adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
+              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+              adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+              python3 - "$1" "$2" <<'PYT'
+            import sys, re
+            want = sys.argv[1].encode().decode('unicode_escape')
+            idx = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+            try:
+                s = open('/tmp/ui.xml', encoding='utf-8').read()
+            except Exception:
+                print('')
+                raise SystemExit
+            hits = []
+            for m in re.finditer(r'<node[^>]*>', s):
+                tag = m.group(0)
+                t = re.search(r'text="([^"]*)"', tag)
+                d = re.search(r'content-desc="([^"]*)"', tag)
+                lab = ((t.group(1) if t else '') + ' ' + (d.group(1) if d else ''))
+                if want and want in lab:
+                    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+                    if b:
+                        x1, y1, x2, y2 = map(int, b.groups())
+                        hits.append('%d %d' % ((x1 + x2) // 2, (y1 + y2) // 2))
+            if not hits:
+                print('')
+            else:
+                print(hits[idx] if idx < len(hits) else hits[-1])
+            PYT
+            }
+
+            tap() {
+              xy=$(coords "$1" "${2:-0}")
+              if [ -z "$xy" ]; then echo "MISS '$1'"; return 1; fi
+              y=${xy#* }
+              if [ "$y" -gt 2100 ]; then
+                echo "scroll for '$1' y=$y"
+                adb shell input swipe 540 1700 540 800 400
+                sleep 2
+                xy=$(coords "$1" "${2:-0}")
+                [ -z "$xy" ] && { echo "MISS after scroll '$1'"; return 1; }
+              fi
+              echo "tap '$1' -> $xy"
+              adb shell input tap $xy
+              sleep 4
+            }
+
+            echo "== open rules"
+            tap "$STAR"
+            adb exec-out screencap -p > shots/proof-2-rules.png
+
+            echo "== turn watch on"
+            tap "$WATCH"
+            sleep 3
+            adb exec-out screencap -p > shots/proof-3-watch-on.png
+            adb shell dumpsys activity services $PKG > shots/proof-3-services.txt 2>&1
+            adb shell dumpsys notification --noredact > shots/proof-3-notif.txt 2>&1
+
+            echo "== add rule"
+            tap "$ADD"
+            adb exec-out screencap -p > shots/proof-4-editor.png
+            tap "$CHG"
+            tap "$VIB"
+            adb exec-out screencap -p > shots/proof-5-editor-filled.png
+            tap "$SAVE"
+            sleep 2
+            adb exec-out screencap -p > shots/proof-6-rule-saved.png
+
+            echo "== charger off then on"
+            adb shell dumpsys battery unplug > shots/proof-7-battery.txt 2>&1
+            adb shell dumpsys battery set status 3 >> shots/proof-7-battery.txt 2>&1
+            sleep 5
+            adb exec-out screencap -p > shots/proof-7a-unplugged.png
+            adb shell dumpsys battery set ac 1 >> shots/proof-7-battery.txt 2>&1
+            adb shell dumpsys battery set status 2 >> shots/proof-7-battery.txt 2>&1
+            sleep 8
+            adb shell dumpsys battery >> shots/proof-7-battery.txt 2>&1
+            adb exec-out screencap -p > shots/proof-8-after-charger.png
+
+            echo "== reopen rules to read the log"
+            tap "$CLOSE"
+            sleep 2
+            tap "$STAR"
+            sleep 2
+            adb shell input swipe 540 1800 540 900 400
+            sleep 2
+            adb exec-out screencap -p > shots/proof-9-log.png
+            adb shell input swipe 540 1800 540 900 400
+            sleep 2
+            adb exec-out screencap -p > shots/proof-9b-log.png
+
+            adb logcat -d > shots/proof-logcat.txt 2>&1
+            adb shell dumpsys activity services $PKG > shots/proof-9-services.txt 2>&1
+            adb shell dumpsys battery reset >/dev/null 2>&1 || true
+            echo "== done"
+      - name: commit screenshots
+        if: always()
+        run: |
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          rm -rf /tmp/keep && mkdir -p /tmp/keep && cp -a shots/. /tmp/keep/ 2>/dev/null || true
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p shots && cp -a /tmp/keep/. shots/ 2>/dev/null || true
+            git add -A shots || true
+            git commit -m "cash proof [skip ci]" || true
+            if git push origin HEAD:main; then echo "PUSHED $i"; break; fi
+            sleep $((i * 5))
+          done
