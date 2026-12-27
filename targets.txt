@@ -1,0 +1,30 @@
+# One app per line:  label | <drive file id or direct http(s) apk url>
+# Lines starting with # are ignored. Batch of 27 apps, 2026-12-27.
+
+blackscreen     | 18G0bgKRSahPw5V85Lm8ulx9Mx5TyiNAR
+floosi          | 1y8zqsJ6IJsK3irl4s1jZqMphBpoxQ7xe
+floosi-sms      | 1Ob1a1kwLhYInu3DzS0c6iUTEFWubKGFD
+floosi-play     | 1eRZqyca79v9ei5q7WkaAbjgiCIf7wvcA
+code-apk        | 11ANrx2jo5MS7K9s9Xi9P_r-kaTL0R7XK
+botati          | 1fwXO-w_UdkWWmXxLgWXdlZEnEcuOfhCj
+habibti         | 1po-w2x1e-H0qyCvGiFvmp3buVhJpoxiA
+qissati         | 16EHaJY80jYq7QPAeGBrdJa-UmCMVOVgt
+qisas           | 1lZ5kSbf7Ejx4DLhU3S1KIURa9XPeKw-4
+video-dl        | 1QMblkHohZqwPZc2fPy6siBjNQuGpZXoo
+family-father   | 1iqxsD5BYV-ceci3ZmGHpSQqJAeNFXJh7
+family-son      | 1bwxVWhCcShtmVgFUd79bDdYDh9OFNGwD
+dawwar          | 1xjC-pP37MjxkLvomIJsu1NbTe_oUhHjc
+background      | 1Om1qHYTK3zDY0cPfNyt0dnVR0Trln9H_
+goodboy         | 1awz1ThpBxdnVBk9Fz0hU5H5J93ZmTwE5
+clash-assist    | 1iFkryuL-4vbb4wTmet5O3WYjM5hZMZXj
+v2fun           | 1YLgW4p1CeOxJ8BT7-lVml9Fd3pHu5jkU
+split-package   | 1NFKGDqwKzxJAgrFow6XIoxFwos5k21JL
+numbers-account | 1wxVAkmZT01Q36d_pVFFYPASxRGKEjwMc
+forest-cabin    | 1BbATs1_a24dqCUUfuXgyOTUdOEhCosK_
+shooting-field  | 1C1WDp6h0i2uu5XqEglLiFgEAllmhnVJZ
+sound           | 1hljX1wAjtvO8EPPK6VFSsogOEKg5oFm1
+amr-ai          | 1GTL91SA8AwAq8Ey99YMivBncNyjWOe6i
+skwad           | 1_j4ytlBMhwnu5cmbzzEiUEVMWfPUZnYj
+skwad-admin     | 1uWPrZEii6eFc7nuHYN5vPSNeXO6kkj_Z
+tafa3ol         | 15DXUmEZ-aJHVo0JaLBiGn4FWkdGuP0l9
+whatsapp-tool   | 1497Nm9bdHijxtUo7ZV1ajS7EOSVmNkmC
