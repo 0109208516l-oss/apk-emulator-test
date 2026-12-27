@@ -1,0 +1,13 @@
+package: name='com.amr.habibti' versionCode='4' versionName='1.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+uses-permission: name='android.permission.INTERNET'
+sdkVersion:'24'
+targetSdkVersion:'36'
+application-label:'حبيبتي'
+application-icon-160:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-240:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-320:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-480:'res/mipmap-anydpi-v26/ic_launcher.xml'
+application-icon-640:'res/mipmap-anydpi-v26/ic_launcher.xml'
+-- native libs by abi:
+-- dex:
+classes.dex

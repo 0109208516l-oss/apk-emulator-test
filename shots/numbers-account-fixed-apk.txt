@@ -1,0 +1,2 @@
+package=com.man.numocr
+activity=com.man.numocr.MainActivity

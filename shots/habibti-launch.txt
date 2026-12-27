@@ -2,6 +2,6 @@ Starting: Intent { cmp=com.amr.habibti/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.amr.habibti/.MainActivity
-TotalTime: 484
-WaitTime: 488
+TotalTime: 1030
+WaitTime: 1032
 Complete

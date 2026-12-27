@@ -1,0 +1,13 @@
+package: name='com.man.numocr' versionCode='1' versionName='1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'21'
+targetSdkVersion:'34'
+application-label:'حساب أرقام'
+application-icon-160:'res/yn.png'
+application-icon-240:'res/yn.png'
+application-icon-320:'res/FS.png'
+application-icon-480:'res/RJ.png'
+application-icon-640:'res/o-.png'
+application: label='حساب أرقام' icon='res/yn.png'
+-- native libs by abi:
+-- dex:
+classes.dex

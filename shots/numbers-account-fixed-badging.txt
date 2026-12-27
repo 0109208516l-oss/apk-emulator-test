@@ -1,0 +1,13 @@
+package: name='com.man.numocr' versionCode='1' versionName='1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'21'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.INTERNET'
+application-label:'حساب أرقام'
+application-icon-160:'res/mipmap-hdpi/ic_launcher.png'
+application-icon-240:'res/mipmap-hdpi/ic_launcher.png'
+application-icon-320:'res/mipmap-xhdpi/ic_launcher.png'
+application-icon-480:'res/mipmap-xxhdpi/ic_launcher.png'
+application-icon-640:'res/mipmap-xxxhdpi/ic_launcher.png'
+-- native libs by abi:
+-- dex:
+classes.dex
