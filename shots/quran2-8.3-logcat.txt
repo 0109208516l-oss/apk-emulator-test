@@ -1,0 +1,5 @@
+12-27 01:48:58.111  2427  2427 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 01:48:58.113  2427  2427 I AndroidRuntime: Using default boot image
+12-27 01:48:58.113  2427  2427 I AndroidRuntime: Leaving lock profiling enabled
+12-27 01:48:58.174  2427  2427 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 01:48:59.211  2427  2427 D AndroidRuntime: Shutting down VM
