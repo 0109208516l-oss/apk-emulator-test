@@ -1,0 +1,2 @@
+package=com.instinct.quran2
+activity=com.instinct.quran2.MainActivity
