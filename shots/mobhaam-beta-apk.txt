@@ -1,0 +1,2 @@
+package=com.manhazem.mobhaam.beta
+activity=com.manhazem.automator.MainActivity

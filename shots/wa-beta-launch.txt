@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.amr.waweb.beta/com.amr.waweb.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.amr.waweb.beta/com.amr.waweb.MainActivity
+TotalTime: 675
+WaitTime: 677
+Complete

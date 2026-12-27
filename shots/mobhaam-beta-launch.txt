@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.manhazem.mobhaam.beta/com.manhazem.automator.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.manhazem.mobhaam.beta/com.manhazem.automator.MainActivity
+TotalTime: 560
+WaitTime: 565
+Complete
