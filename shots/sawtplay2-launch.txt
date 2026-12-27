@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.instinct.sawt/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.instinct.sawt/.MainActivity
+TotalTime: 808
+WaitTime: 810
+Complete

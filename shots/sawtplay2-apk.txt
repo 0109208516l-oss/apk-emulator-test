@@ -1,0 +1,2 @@
+-rw-r--r-- 1 runner runner 128230 Dec 27 07:19 /tmp/sawt-playtest2.apk
+355d0247aa9f7b99d1106913371b5293d358367a8f4b0bba6f053211bfc0478c  /tmp/sawt-playtest2.apk
