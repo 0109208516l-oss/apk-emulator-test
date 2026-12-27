@@ -1,0 +1,67 @@
+name: apk-emulator
+
+# Installs APKs from Google Drive on an Android emulator, launches each app,
+# and commits screenshots into shots/. Edit targets.txt (or type targets when
+# dispatching) to feed a batch of apps.
+
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "Optional: lines of 'label | drive-file-id-or-url', separated by ';'. Leave empty to use targets.txt."
+        required: false
+        default: ""
+  schedule:
+    - cron: "0 4 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  apk-emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: install gdown (Google Drive downloads)
+        run: pip install --quiet gdown
+
+      - name: enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: install and screenshot each app
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          TARGETS_INPUT: ${{ github.event.inputs.targets }}
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash emulator.sh
+
+      - name: commit screenshots
+        if: always()
+        run: |
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          rm -rf /tmp/keep && mkdir -p /tmp/keep && cp -a shots/. /tmp/keep/ 2>/dev/null || true
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p shots && cp -a /tmp/keep/. shots/ 2>/dev/null || true
+            git add -A shots || true
+            git commit -m "screenshots [skip ci]" || true
+            if git push origin HEAD:main; then echo "PUSHED $i"; break; fi
+            sleep $((i * 5))
+          done
