@@ -1,6 +1,1 @@
 Starting: Intent { cmp=com.manhazem.felousy.beta/.MainActivity }
-Status: ok
-LaunchState: UNKNOWN (-1)
-Activity: com.android.launcher3/.uioverrides.QuickstepLauncher
-WaitTime: 459
-Complete
