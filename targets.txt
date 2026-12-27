@@ -1,0 +1,4 @@
+# One app per line:  label | <google drive file id OR direct http(s) apk url>
+# Lines starting with # are ignored. Edit this file to feed a batch, or type
+# targets in the "targets" box when dispatching the workflow.
+quran-8.0.8 | 1IwxHaw4N8Z1eG8cAdVYm5D54-67wdErH
