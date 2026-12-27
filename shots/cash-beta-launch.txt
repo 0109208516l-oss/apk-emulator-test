@@ -1,7 +1,1 @@
-Starting: Intent { cmp=com.manhazem.felousy.beta/com.manhazem.felousy.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: com.manhazem.felousy.beta/com.manhazem.felousy.MainActivity
-TotalTime: 1008
-WaitTime: 1016
-Complete
+Starting: Intent { cmp=com.manhazem.felousy.beta/.MainActivity }

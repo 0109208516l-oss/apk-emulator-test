@@ -1,2 +1,2 @@
 package=com.manhazem.felousy.beta
-activity=com.manhazem.felousy.MainActivity
+activity=com.manhazem.felousy.beta.MainActivity
