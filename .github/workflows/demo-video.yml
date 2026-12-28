@@ -53,7 +53,7 @@ jobs:
             adb shell input tap 130 2150
             sleep 4
             adb exec-out screencap -p > shots/v2-browser.png
-            adb shell input tap 540 420
+            adb shell input tap 540 1055
             sleep 5
             adb exec-out screencap -p > shots/v3-chat.png
             adb shell input tap 160 2070
