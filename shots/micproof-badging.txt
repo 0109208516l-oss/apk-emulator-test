@@ -1,0 +1,13 @@
+package: name='com.instinct.micproof' versionCode='1' versionName='1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'30'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'
+application: label='' icon=''
+launchable-activity: name='com.instinct.micproof.MainActivity'  label='اختبار الصوت' icon=''
+feature-group: label=''
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+-- native libs by abi:
+-- dex:
+classes.dex
