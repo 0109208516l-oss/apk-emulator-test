@@ -29,9 +29,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none -no-snapshot
           script: |
             #!/usr/bin/env bash
-            set -u
             mkdir -p shots
-            export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+            SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+            export PATH="$SDK/platform-tools:$SDK/emulator:$PATH"
 
             adb wait-for-device
             for _ in $(seq 1 90); do
