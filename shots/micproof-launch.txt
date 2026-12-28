@@ -1,1 +1,6 @@
 Starting: Intent { cmp=com.instinct.micproof/.MainActivity }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.instinct.micproof/.MainActivity
+WaitTime: 369
+Complete
