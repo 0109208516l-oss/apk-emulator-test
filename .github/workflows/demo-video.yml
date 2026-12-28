@@ -51,29 +51,26 @@ jobs:
             adb shell screenrecord --size 540x960 --bit-rate 4000000 --time-limit 60 /sdcard/demo.mp4 &
             sleep 3
             adb shell input tap 130 2150
-            sleep 3
+            sleep 4
             adb exec-out screencap -p > shots/v2-browser.png
+            adb shell input tap 540 420
+            sleep 5
+            adb exec-out screencap -p > shots/v3-chat.png
+            adb shell input tap 160 2070
+            sleep 3
+            adb exec-out screencap -p > shots/v4-armed.png
+            adb shell input tap 980 1930
+            sleep 10
+            adb exec-out screencap -p > shots/v5-recorded.png
             adb shell input tap 300 150
             sleep 2
             adb shell input text "whatsapp"
             sleep 1
             adb shell input tap 985 152
-            sleep 7
-            adb exec-out screencap -p > shots/v3-search.png
-            adb shell input tap 915 2090
-            sleep 4
-            adb exec-out screencap -p > shots/v4-home.png
-            adb shell input tap 540 380
-            sleep 5
-            adb exec-out screencap -p > shots/v5-chat.png
-            adb shell input tap 160 2090
-            sleep 3
-            adb exec-out screencap -p > shots/v6-armed.png
-            adb shell input tap 960 2050
-            sleep 9
-            adb exec-out screencap -p > shots/v7-recorded.png
+            sleep 8
+            adb exec-out screencap -p > shots/v6-search.png
             adb shell pkill -INT screenrecord || true
-            sleep 4
+            sleep 5
             adb pull /sdcard/demo.mp4 shots/demo.mp4 || true
       - name: commit
         if: always()
