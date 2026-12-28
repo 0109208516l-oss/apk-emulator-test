@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="firstRun" value="1798441454470" />
+    <float name="pendingFix" value="0.0" />
+    <string name="smsAddress"></string>
+    <string name="numbers">[{&quot;name&quot;:&quot;سارة&quot;,&quot;phone&quot;:&quot;01000000000&quot;}]</string>
+    <string name="lastSundayMove">2026-12-26</string>
+    <string name="movements">[{&quot;id&quot;:&quot;m1&quot;,&quot;title&quot;:&quot;تحويل لسارة&quot;,&quot;amount&quot;:-150,&quot;ts&quot;:1766900000000,&quot;kind&quot;:&quot;send&quot;,&quot;confirmed&quot;:true,&quot;src&quot;:&quot;manual&quot;,&quot;feeDerived&quot;:false,&quot;pending&quot;:false}]</string>
+    <string name="flexAddress"></string>
+    <string name="seen">[]</string>
+    <int name="sweepV" value="2" />
+    <float name="balance" value="0.0" />
+    <int name="flexCount" value="3" />
+    <int name="sweepHour" value="23" />
+    <string name="flexName"></string>
+    <string name="smsReads">[]</string>
+    <string name="savings">[]</string>
+    <int name="dupFixV" value="2" />
+    <string name="smsName"></string>
+    <string name="limitSetDay">2026-12-28</string>
+    <string name="ussdPattern">*9*7*{N}*{A}#</string>
+    <long name="flexDate" value="1766900000000" />
+    <string name="savingsNote">نزلوا من المدخرات 750 جنيه — الرصيد قلّ عن اللي كان متحوش</string>
+    <int name="parserV" value="2" />
+    <string name="flexSource"></string>
+    <boolean name="promptedSms" value="false" />
+    <int name="sweepMinute" value="58" />
+    <string name="debts">[{&quot;id&quot;:&quot;d1&quot;,&quot;person&quot;:&quot;احمد&quot;,&quot;amount&quot;:200,&quot;toMe&quot;:true,&quot;date&quot;:1766900000000,&quot;note&quot;:&quot;&quot;,&quot;settled&quot;:false}]</string>
+    <float name="limitOverride" value="300.0" />
+    <int name="savingsModelV" value="2" />
+</map>

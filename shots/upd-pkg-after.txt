@@ -1,0 +1,172 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        23088a2 com.manhazem.felousy/.MainActivity filter 797b933
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      com.manhazem.felousy.SATURDAY_SWEEP:
+        2fb101c com.manhazem.felousy/.SweepReceiver filter 5769425
+          Action: "com.manhazem.felousy.SATURDAY_SWEEP"
+      android.intent.action.QUICKBOOT_POWERON:
+        e3e89fa com.manhazem.felousy/.BootReceiver filter 71bab
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+          Action: "android.intent.action.QUICKBOOT_POWERON"
+          Action: "com.htc.intent.action.QUICKBOOT_POWERON"
+      com.htc.intent.action.QUICKBOOT_POWERON:
+        e3e89fa com.manhazem.felousy/.BootReceiver filter 71bab
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+          Action: "android.intent.action.QUICKBOOT_POWERON"
+          Action: "com.htc.intent.action.QUICKBOOT_POWERON"
+      com.manhazem.felousy.AUTOMATION_TIME:
+        67994f0 com.manhazem.felousy/.TimeAlarmReceiver filter ec5ba69
+          Action: "com.manhazem.felousy.AUTOMATION_TIME"
+      android.intent.action.BOOT_COMPLETED:
+        f328cee com.manhazem.felousy/.AutomationBootReceiver filter d8ab58f
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+        e3e89fa com.manhazem.felousy/.BootReceiver filter 71bab
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+          Action: "android.intent.action.QUICKBOOT_POWERON"
+          Action: "com.htc.intent.action.QUICKBOOT_POWERON"
+      android.provider.Telephony.SMS_RECEIVED:
+        eb71208 com.manhazem.felousy/.SmsReceiver filter 5a14da1
+          Action: "android.provider.Telephony.SMS_RECEIVED"
+          mPriority=999, mOrder=0, mHasStaticPartialTypes=false, mHasDynamicPartialTypes=false
+      android.intent.action.MY_PACKAGE_REPLACED:
+        f328cee com.manhazem.felousy/.AutomationBootReceiver filter d8ab58f
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+        e3e89fa com.manhazem.felousy/.BootReceiver filter 71bab
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+          Action: "android.intent.action.QUICKBOOT_POWERON"
+          Action: "com.htc.intent.action.QUICKBOOT_POWERON"
+
+Registered ContentProviders:
+  com.manhazem.felousy/.UpdateFileProvider:
+    Provider{c5c2f14 com.manhazem.felousy/.UpdateFileProvider}
+
+ContentProvider Authorities:
+  [com.manhazem.felousy.updates]:
+    Provider{c5c2f14 com.manhazem.felousy/.UpdateFileProvider}
+      applicationInfo=ApplicationInfo{71053bd com.manhazem.felousy}
+
+Key Set Manager:
+  [com.manhazem.felousy]
+      Signing KeySets: 8
+
+Packages:
+  Package [com.manhazem.felousy] (6d7cf92):
+    userId=10130
+    pkg=Package{ca56db2 com.manhazem.felousy}
+    codePath=/data/app/~~YRSWJ_og0hoG_6yCZlw7yQ==/com.manhazem.felousy--VxynrcacFN48vdcQJEQ2A==
+    resourcePath=/data/app/~~YRSWJ_og0hoG_6yCZlw7yQ==/com.manhazem.felousy--VxynrcacFN48vdcQJEQ2A==
+    legacyNativeLibraryDir=/data/app/~~YRSWJ_og0hoG_6yCZlw7yQ==/com.manhazem.felousy--VxynrcacFN48vdcQJEQ2A==/lib
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    versionCode=42 minSdk=23 targetSdk=35
+    versionName=2.6.4
+    splits=[base]
+    apkSigningVersion=3
+    applicationInfo=ApplicationInfo{ca56db2 com.manhazem.felousy}
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesPackages=[]
+    queriesIntents=[Intent { act=android.speech.RecognitionService }, Intent { act=android.intent.action.DIAL }, Intent { act=android.intent.action.CALL }]
+    dataDir=/data/user/0/com.manhazem.felousy
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-12-28 07:04:31
+    firstInstallTime=2026-12-28 07:03:57
+    lastUpdateTime=2026-12-28 07:04:31
+    signatures=PackageSignatures{3a20d60 version:3, signatures:[fbbc26cc], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    requested permissions:
+      android.permission.READ_SMS: restricted=true
+      android.permission.RECEIVE_SMS: restricted=true
+      android.permission.SCHEDULE_EXACT_ALARM
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.RECORD_AUDIO
+      android.permission.CALL_PHONE
+      android.permission.READ_CALL_LOG: restricted=true
+      android.permission.READ_PHONE_STATE
+      android.permission.VIBRATE
+      android.permission.MODIFY_AUDIO_SETTINGS
+      android.permission.POST_NOTIFICATIONS
+      android.permission.FOREGROUND_SERVICE
+      android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+      android.permission.REQUEST_INSTALL_PACKAGES
+      android.permission.INTERNET
+    install permissions:
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.VIBRATE: granted=true
+    User 0: ceDataInode=123482 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false
+      gids=[3003]
+      runtime permissions:
+        android.permission.READ_SMS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.READ_CALL_LOG: granted=true, flags=[ RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.RECEIVE_SMS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=true
+        android.permission.CALL_PHONE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via package name:
+  queries via intent:
+    com.manhazem.felousy:
+      com.android.dialer
+  queryable via interaction:
+    User 0:
+
+Package Changes:
+  Sequence number=23
+  User 0:
+    seq=0, package=com.android.permissioncontroller
+    seq=1, package=com.android.systemui
+    seq=3, package=com.android.cellbroadcastreceiver.module
+    seq=8, package=com.android.messaging
+    seq=9, package=com.android.sdksetup
+    seq=10, package=com.android.provision
+    seq=11, package=com.android.settings
+    seq=12, package=com.android.calendar
+    seq=13, package=com.android.camera2
+    seq=15, package=com.android.gallery3d
+    seq=16, package=com.android.inputmethod.latin
+    seq=17, package=com.android.nfc
+    seq=19, package=com.android.traceur
+    seq=20, package=com.android.stk
+    seq=22, package=com.manhazem.felousy
+
+
+Dexopt state:
+  [com.manhazem.felousy]
+    path: /data/app/~~YRSWJ_og0hoG_6yCZlw7yQ==/com.manhazem.felousy--VxynrcacFN48vdcQJEQ2A==/base.apk
+      x86_64: [status=speed-profile] [reason=install]
+
+
+Compiler stats:
+  [com.manhazem.felousy]
+     base.apk - 110
+
+APEX session state:
+
+Active APEX packages:
+
+
+Inactive APEX packages:
+
+
+Factory APEX packages:
+
+

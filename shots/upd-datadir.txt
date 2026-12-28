@@ -1,0 +1,6 @@
+total 44
+drwx------   5 u0_a130 u0_a130       4096 2026-12-28 07:03 .
+drwxrwx--x 166 system  system        8192 2026-12-28 07:03 ..
+drwxrws--x   2 u0_a130 u0_a130_cache 4096 2026-12-28 07:03 cache
+drwxrws--x   2 u0_a130 u0_a130_cache 4096 2026-12-28 07:03 code_cache
+drwxrwx--x   2 u0_a130 u0_a130       4096 2026-12-28 07:03 shared_prefs

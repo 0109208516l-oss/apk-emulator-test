@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+<float name="balance" value="1240.5" />
+<int name="flexCount" value="3" />
+<long name="flexDate" value="1766900000000" />
+<float name="limitOverride" value="300.0" />
+<string name="limitSetDay">2026-12-28</string>
+<int name="sweepHour" value="23" />
+<int name="sweepMinute" value="58" />
+<string name="movements">[{"id":"m1","title":"تحويل لسارة","amount":-150.0,"ts":1766900000000,"kind":"send","confirmed":true,"src":"manual","pending":false}]</string>
+<string name="savings">[{"id":"s1","amount":500.0,"ts":1766900000000,"src":"sunday"},{"id":"s2","amount":250.0,"ts":1766900000000,"src":"sunday"}]</string>
+<string name="debts">[{"id":"d1","person":"احمد","amount":200.0,"toMe":true,"date":1766900000000,"note":"","settled":false}]</string>
+<string name="numbers">[{"name":"سارة","phone":"01000000000"}]</string>
+</map>
