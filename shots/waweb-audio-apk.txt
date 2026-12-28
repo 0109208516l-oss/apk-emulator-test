@@ -1,0 +1,2 @@
+package=com.amr.waweb.probe2
+activity=com.amr.waweb.TestActivity
