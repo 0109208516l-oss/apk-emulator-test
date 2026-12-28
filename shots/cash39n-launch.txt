@@ -2,6 +2,6 @@ Starting: Intent { cmp=com.manhazem.felousy.beta/com.manhazem.felousy.MainActivi
 Status: ok
 LaunchState: COLD
 Activity: com.manhazem.felousy.beta/com.manhazem.felousy.MainActivity
-TotalTime: 881
-WaitTime: 890
+TotalTime: 1299
+WaitTime: 1301
 Complete
