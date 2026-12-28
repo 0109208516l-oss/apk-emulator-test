@@ -1,0 +1,108 @@
+name: cash-update-proof
+
+# Proves a CaSh update installs over the previous real build and keeps its data:
+# installs the old real APK, seeds its own prefs (as root), screenshots, then installs
+# the new APK over it and screenshots again, dumping the prefs file before and after.
+on:
+  workflow_dispatch:
+    inputs:
+      old_id:
+        description: "drive id of the old real apk"
+        required: true
+        default: ""
+      new_id:
+        description: "drive id of the new real apk"
+        required: true
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install gdown
+        run: pip install --quiet gdown
+      - name: enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: proof
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OLD_ID: ${{ github.event.inputs.old_id }}
+          NEW_ID: ${{ github.event.inputs.new_id }}
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: |
+            mkdir -p shots
+            PKG=com.manhazem.felousy
+            ACT=$PKG/com.manhazem.felousy.MainActivity
+            gdown "https://drive.google.com/uc?id=$OLD_ID&export=download" -O /tmp/old.apk
+            gdown "https://drive.google.com/uc?id=$NEW_ID&export=download" -O /tmp/new.apk
+            adb wait-for-device
+            adb root > shots/upd-root.txt 2>&1 || true
+            sleep 4
+            adb wait-for-device
+            adb install -r -g /tmp/old.apk > shots/upd-install-old.txt 2>&1
+            adb shell am start -W -n $ACT > shots/upd-launch-old.txt 2>&1
+            sleep 15
+            adb exec-out screencap -p > shots/upd-old.png
+            adb shell am force-stop $PKG
+            adb shell "ls -la /data/data/$PKG" > shots/upd-datadir.txt 2>&1
+            cat > /tmp/seed.xml <<'XEOF'
+            <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+            <map>
+                <float name="balance" value="1240.5" />
+                <int name="flexCount" value="3" />
+                <long name="flexDate" value="1766900000000" />
+                <float name="limitOverride" value="300.0" />
+                <string name="limitSetDay">2026-12-28</string>
+                <int name="sweepHour" value="23</int>
+                <int name="sweepMinute" value="58</int>
+                <string name="movements">[{"id":"m1","title":"تحويل لسارة","amount":-150.0,"ts":1766900000000,"kind":"send","confirmed":true,"src":"manual","pending":false}]</string>
+                <string name="savings">[{"id":"s1","amount":500.0,"ts":1766900000000,"src":"sunday"},{"id":"s2","amount":250.0,"ts":1766900000000,"src":"sunday"}]</string>
+                <string name="debts">[{"id":"d1","person":"احمد","amount":200.0,"toMe":true,"date":1766900000000,"note":"","settled":false}]</string>
+                <string name="numbers">[{"name":"سارة","phone":"01000000000"}]</string>
+            </map>
+            XEOF
+            adb push /tmp/seed.xml /data/local/tmp/seed.xml > shots/upd-push.txt 2>&1
+            UID=$(adb shell stat -c %u /data/data/$PKG | tr -d '\r')
+            adb shell "mkdir -p /data/data/$PKG/shared_prefs"
+            adb shell "cp /data/local/tmp/seed.xml /data/data/$PKG/shared_prefs/felousy_v1.xml"
+            adb shell "chown $UID:$UID /data/data/$PKG/shared_prefs/felousy_v1.xml"
+            adb shell "chmod 660 /data/data/$PKG/shared_prefs/felousy_v1.xml"
+            adb shell "cat /data/data/$PKG/shared_prefs/felousy_v1.xml" > shots/upd-prefs-before.txt 2>&1
+            adb shell am start -W -n $ACT > /dev/null 2>&1
+            sleep 16
+            adb exec-out screencap -p > shots/upd-old-seeded.png
+            adb shell dumpsys package $PKG > shots/upd-pkg-before.txt 2>&1
+            adb shell am force-stop $PKG
+            adb install -r -g /tmp/new.apk > shots/upd-install-new.txt 2>&1
+            adb shell dumpsys package $PKG > shots/upd-pkg-after.txt 2>&1
+            adb shell "cat /data/data/$PKG/shared_prefs/felousy_v1.xml" > shots/upd-prefs-after.txt 2>&1
+            adb shell am start -W -n $ACT > shots/upd-launch-new.txt 2>&1
+            sleep 18
+            adb exec-out screencap -p > shots/upd-new.png
+            adb logcat -d -v threadtime > shots/upd-logcat.txt 2>&1
+      - name: commit shots
+        if: always()
+        run: |
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          mkdir -p shots
+          git add -A shots || true
+          git commit -m "update proof [skip ci]" || true
+          git push origin HEAD:main || true
