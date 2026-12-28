@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.amr.waweb.probe6/com.amr.waweb.BrowserActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.amr.waweb.probe6/com.amr.waweb.BrowserActivity
+TotalTime: 1266
+WaitTime: 1274
+Complete
