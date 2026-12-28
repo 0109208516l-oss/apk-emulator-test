@@ -1,1 +1,1 @@
-    topResumedActivity=ActivityRecord{550644 u0 com.instinct.micproof/.MainActivity t8}
+    topResumedActivity=ActivityRecord{5a86195 u0 com.instinct.micproof/.MainActivity t8}
