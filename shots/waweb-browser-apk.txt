@@ -1,0 +1,2 @@
+package=com.amr.waweb.probe
+activity=com.amr.waweb.BrowserActivity
