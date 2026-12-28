@@ -70,8 +70,10 @@ PY
   if [ -n "$xy" ]; then adb shell input tap $xy; echo "tapped [$*] at $xy"; else echo "no match for [$*]"; fi
 }
 
-adb shell am start -n com.instinct.micproof/.MainActivity > shots/micproof-launch.txt 2>&1
-sleep 6
+adb shell am start -W -n com.instinct.micproof/.MainActivity > shots/micproof-launch.txt 2>&1
+sleep 15
+adb shell dumpsys activity activities > shots/micproof-activities.txt 2>&1
+grep -E 'mResumedActivity|topResumedActivity' shots/micproof-activities.txt > shots/micproof-resumed.txt 2>&1 || true
 adb exec-out screencap -p > shots/micproof-1.png
 
 echo "== tap start"
