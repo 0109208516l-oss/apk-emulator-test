@@ -1,0 +1,82 @@
+name: demo-video
+
+# Records the WhatsApp AMR beta demo flow on the emulator and commits the mp4.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_id:
+        description: "drive id of the demo apk"
+        required: true
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet gdown
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: record
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          APK_ID: ${{ github.event.inputs.apk_id }}
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: |
+            set -uo pipefail
+            export PATH="$ANDROID_HOME/platform-tools:$PATH"
+            mkdir -p shots
+            adb wait-for-device
+            for i in $(seq 1 60); do b=$(adb shell getprop sys.boot_completed | tr -d '\r'); [ "$b" = "1" ] && break; sleep 3; done
+            adb shell wm dismiss-keyguard || true
+            for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$s" 0; done
+            gdown "https://drive.google.com/uc?id=$APK_ID&export=download" -O /tmp/demo.apk
+            adb install -r -g /tmp/demo.apk
+            adb shell am start -W -n com.amr.waweb.demo/com.amr.waweb.MainActivity
+            sleep 9
+            adb exec-out screencap -p > shots/v1-main.png
+            adb shell screenrecord --size 540x960 --bit-rate 4000000 --time-limit 60 /sdcard/demo.mp4 &
+            sleep 3
+            adb shell input tap 130 2150
+            sleep 4
+            adb exec-out screencap -p > shots/v2-browser.png
+            adb shell input tap 160 2090
+            sleep 5
+            adb exec-out screencap -p > shots/v3-picker.png
+            adb shell input tap 540 700
+            sleep 4
+            adb exec-out screencap -p > shots/v4-afterpick.png
+            adb shell input tap 960 2050
+            sleep 9
+            adb exec-out screencap -p > shots/v5-recorded.png
+            adb shell pkill -INT screenrecord || true
+            sleep 4
+            adb pull /sdcard/demo.mp4 shots/demo.mp4 || true
+      - name: commit
+        if: always()
+        run: |
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          rm -rf /tmp/keep; mkdir -p /tmp/keep; cp -a shots/. /tmp/keep/ 2>/dev/null || true
+          for i in 1 2 3 4 5; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p shots; cp -a /tmp/keep/. shots/ 2>/dev/null || true
+            git add -A shots || true
+            git commit -m "demo [skip ci]" || true
+            git push origin HEAD:main && break
+            sleep 5
+          done
