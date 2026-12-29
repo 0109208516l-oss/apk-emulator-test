@@ -1,0 +1,26 @@
+12-29 09:30:17.470  1846  1846 I MICPROOF_SHELL: UID=2000
+12-29 09:30:17.470  1846  1846 I MICPROOF_SHELL: SDK=34 RELEASE=14
+12-29 09:30:17.625  1846  1846 I MICPROOF_SHELL: CONTEXT=android
+12-29 09:30:17.627   387   568 D APM_AudioPolicyMix: registerMix(): adding mix for dev=0x80000100 addr=1562157207:ap:0mixr:0
+12-29 09:30:17.655   387   568 E APM_AudioPolicyManager: Error 0 while setting connected state for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1562157207:ap:0mixr:0
+12-29 09:30:17.796   506  1755 I AS.AudioService: registerAudioPolicy for android.os.BinderProxy@f4f588a u/pid:2000/1846 with config:reg:1562157207:ap:0 Mix:0-Typ:r-Rul:4
+12-29 09:30:17.819  1846  1846 I MICPROOF_SHELL: REGISTER_RETURN=0 INJECTOR_ROLE=true
+12-29 09:30:17.819  1846  1846 I MICPROOF_SHELL: RESULT:REGISTER_OK_INJECTOR_ROLE=true
+12-29 09:30:17.839   387   568 E APM_AudioPolicyManager: Error 0 while setting connected state for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1562157207:ap:0mixr:0
+12-29 09:30:17.984   387   568 D audioserver: FGS Logger Transaction failed
+12-29 09:30:17.984   387   568 D audioserver: -129
+12-29 09:30:17.984  1846  1846 I MICPROOF_SHELL: TRACK_PLAYING=true
+12-29 09:30:17.985  1846  1846 I MICPROOF_SHELL: ACTIVE_RECORDING_CONFIGS=0
+12-29 09:30:18.150   506  1755 W Binder  : java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10112 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+12-29 09:30:23.385  1846  1846 I MICPROOF_SHELL: WROTE_SAMPLES=480000
+12-29 09:30:24.173   387  1894 D audioserver: FGS Logger Transaction failed
+12-29 09:30:24.173   387  1894 D audioserver: -129
+12-29 09:30:24.174   387   485 E APM_AudioPolicyManager: Error 2 while setting connected state for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1562157207:ap:0mixr:0
+12-29 09:30:24.175   387   485 E APM_AudioPolicyManager: Error 1 while setting connected state for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1562157207:ap:0mixr:0
+12-29 09:30:26.385  1846  1846 I MICPROOF_SHELL: RESULT:DONE
+12-29 09:30:26.386   387   402 D audioserver: FGS Logger Transaction failed
+12-29 09:30:26.386   387   402 D audioserver: -129
+12-29 09:30:26.387   506   520 I AS.AudioService: unregisterAudioPolicy for android.os.BinderProxy@f4f588a
+12-29 09:30:26.387   387   402 D APM_AudioPolicyMix: unregisterMix(): removing mix for dev=0x80000100 addr=1562157207:ap:0mixr:0
+12-29 09:30:26.387   387   402 E APM_AudioPolicyManager: Error 2 while setting connected state for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1562157207:ap:0mixr:0
+12-29 09:30:26.387   387   402 E APM_AudioPolicyManager: Error 1 while setting connected state for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1562157207:ap:0mixr:0
