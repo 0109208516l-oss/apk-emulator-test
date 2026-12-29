@@ -1,3 +1,1 @@
-Starting: Intent { cmp=com.instinct.micproof/.MainActivity }
-Error type 3
-Error: Activity class {com.instinct.micproof/com.instinct.micproof.MainActivity} does not exist.
+Starting: Intent { cmp=com.instinct.micproof2/com.instinct.micproof.MainActivity }
