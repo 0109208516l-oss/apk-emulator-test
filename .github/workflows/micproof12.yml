@@ -1,0 +1,49 @@
+name: micproof12
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet gdown
+      - name: enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: prepare script
+        run: |
+          cp micproof12.sh /tmp/micproof12.sh
+          sh -n /tmp/micproof12.sh && echo script-ok
+      - name: run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none -no-snapshot
+          script: bash /tmp/micproof12.sh
+      - name: commit shots
+        if: always()
+        run: |
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          rm -rf /tmp/keep && mkdir -p /tmp/keep && cp -a shots/. /tmp/keep/ 2>/dev/null || true
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p shots && cp -a /tmp/keep/. shots/ 2>/dev/null || true
+            git add -A shots || true
+            git commit -m "micproof12 shots [skip ci]" || true
+            if git push origin HEAD:main; then echo PUSHED; break; fi
+            sleep $((i*5))
+          done
