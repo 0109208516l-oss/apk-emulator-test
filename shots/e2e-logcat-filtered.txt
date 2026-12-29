@@ -1,0 +1,23 @@
+12-29 10:12:21.297  2171  2171 I MICPROOF_REC: UID=2000
+12-29 10:12:21.297  2171  2171 I MICPROOF_REC: SDK=35 RELEASE=15
+12-29 10:12:21.340  2171  2171 I MICPROOF_REC: MODE=inject-only
+12-29 10:12:21.346   409   425 E APM_AudioPolicyManager: Error -38 while setting connected state 0 for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1439968180:ap:0mixr:0
+12-29 10:12:21.346   409   425 I AudioFlinger: openOutput() this 0x7e26fa5c7010, module 18 Device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1439968180:ap:0mixr:0, SamplingRate 48000, Format 0x000001, Channels 0x3, flags 0
+12-29 10:12:21.395   409  2225 D AudioFlinger: ro.audio.silent will be ignored for threads on AUDIO_DEVICE_OUT_REMOTE_SUBMIX
+12-29 10:12:21.439   409  2225 D AudioFlinger: ro.audio.silent will be ignored for threads on AUDIO_DEVICE_OUT_REMOTE_SUBMIX
+12-29 10:12:21.448   538  1791 I AS.AudioService: registerAudioPolicy for android.os.BinderProxy@c61d6fd u/pid:2000/2171 with config:reg:1439968180:ap:0 Mix:0-Typ:r-Rul:4
+12-29 10:12:21.451  2171  2171 I MICPROOF_REC: REGISTER_RETURN=0
+12-29 10:12:21.497   409   409 E APM_AudioPolicyManager: Error -38 while setting connected state 0 for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1439968180:ap:0mixr:0
+12-29 10:12:21.517  2171  2171 I MICPROOF_REC: TRACK_PLAYING=true
+12-29 10:12:21.517  2171  2171 I MICPROOF_REC: INJECT_ONLY_PLAYING_FOR_30S
+12-29 10:12:27.505  2299  2337 I MICPROOF_APP: APP_UID=10148
+12-29 10:12:27.613  2299  2337 I MICPROOF_APP: RECORDING_STARTED
+12-29 10:12:33.633  2299  2337 I MICPROOF_APP: SAMPLES_READ=288000
+12-29 10:12:33.671  2299  2337 I MICPROOF_APP: WAV=/storage/emulated/0/Android/data/com.instinct.recorder/files/rec.wav SIZE=576044
+12-29 10:12:33.680  2299  2337 I MICPROOF_APP: PEAK=22000 RMS=12050 RATIO=28800.0000
+12-29 10:12:33.680  2299  2337 I MICPROOF_APP: VERDICT:TONE_FOUND
+12-29 10:12:33.680  2299  2337 I MICPROOF_APP: RESULT:DONE
+12-29 10:12:49.250   409  1660 E APM_AudioPolicyManager: Error -38 while setting connected state 2 for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1439968180:ap:0mixr:0
+12-29 10:12:49.251   409  1660 E APM_AudioPolicyManager: Error -38 while setting connected state 1 for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1439968180:ap:0mixr:0
+12-29 10:12:49.252   409  1660 E APM_AudioPolicyManager: Error -38 while setting connected state 2 for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1439968180:ap:0mixr:0
+12-29 10:12:49.252   409  1660 E APM_AudioPolicyManager: Error -38 while setting connected state 1 for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1439968180:ap:0mixr:0

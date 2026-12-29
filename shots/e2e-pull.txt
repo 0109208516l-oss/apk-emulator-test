@@ -1,0 +1,6 @@
+total 584
+drwxrws--- 2 u0_a148 ext_data_rw   4096 2026-12-29 10:12 .
+drwxrws--- 3 u0_a148 ext_data_rw   4096 2026-12-29 10:12 ..
+-rw-rw---- 1 u0_a148 ext_data_rw 576044 2026-12-29 10:12 rec.wav
+/sdcard/Android/data/com.instinct.recorder/files/rec.wav: 1 file pulled, 0 skipped. 143.2 MB/s (576044 bytes in 0.004s)
+-rw-r--r-- 1 runner runner 576044 Dec 29 10:12 shots/e2e-rec.wav
