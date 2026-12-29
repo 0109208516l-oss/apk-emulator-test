@@ -1,1 +1,1 @@
-    topResumedActivity=ActivityRecord{5a86195 u0 com.instinct.micproof/.MainActivity t8}
+      topResumedActivity=ActivityRecord{7e2fc36 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t7}
