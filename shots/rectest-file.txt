@@ -1,0 +1,4 @@
+micproof-rectest.jar: 1 file pushed, 0 skipped. 67.9 MB/s (10072 bytes in 0.000s)
+-rw-rw-rw- 1 shell shell 10072 2026-12-29 09:49 /data/local/tmp/micproof-rectest.jar
+No operations.
+Default mode: allow

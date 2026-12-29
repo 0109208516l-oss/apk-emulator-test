@@ -1,0 +1,788 @@
+--------- beginning of main
+12-29 09:51:04.190  2260  2260 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 09:51:04.194  2260  2260 I AndroidRuntime: Using default boot image
+12-29 09:51:04.195  2260  2260 I AndroidRuntime: Leaving lock profiling enabled
+12-29 09:51:04.197  2260  2260 I app_process: Core platform API reporting enabled, enforcing=false
+12-29 09:51:04.197  2260  2260 I app_process: Using CollectorTypeCMC GC.
+12-29 09:51:04.254  2260  2260 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-29 09:51:04.267  2260  2260 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-29 09:51:04.267  2260  2260 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-29 09:51:04.267  2260  2260 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-29 09:51:04.268  2260  2260 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-29 09:51:04.271  2260  2260 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-29 09:51:04.273  2260  2260 W app_process: Unexpected CPU variant for x86: x86_64.
+12-29 09:51:04.273  2260  2260 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-29 09:51:04.274  2260  2260 W ziparchive: Unable to open '/data/local/tmp/micproof-rectest.dm': No such file or directory
+12-29 09:51:04.295  2260  2260 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-29 09:51:04.295  2260  2260 D AndroidRuntime: Calling main entry com.instinct.micproof.ShellRecordTest
+12-29 09:51:04.296  2260  2260 I MICPROOF_REC: UID=2000
+12-29 09:51:04.297  2260  2260 I MICPROOF_REC: SDK=35 RELEASE=15
+12-29 09:51:04.303  2260  2260 D nativeloader: Load libjavacrypto.so using APEX ns com_android_conscrypt for caller /apex/com.android.conscrypt/javalib/conscrypt.jar: ok
+12-29 09:51:04.309  2260  2260 W OverlayConfig: partition_order.xml does not exist.
+12-29 09:51:04.327  2260  2260 W app_process: unable to execute idmap2: Permission denied
+12-29 09:51:04.320  2260  2260 W main    : type=1400 audit(0.0:25): avc:  denied  { execute } for  name="idmap2" dev="dm-5" ino=371 scontext=u:r:shell:s0 tcontext=u:object_r:idmap_exec:s0 tclass=file permissive=0
+12-29 09:51:04.327  2260  2260 W OverlayConfig: 'idmap2 create-multiple' failed: no mutable="false" overlays targeting "android" will be loaded
+12-29 09:51:04.335   413   413 D APM_AudioPolicyMix: registerMix(): adding mix for dev=0x80000100 addr=1302740378:ap:0mixr:0
+12-29 09:51:04.335   356   525 E android.hardware.audio@7.1-impl.ranchu: setConnectedState_7_1:354 failure: Result::NOT_SUPPORTED
+12-29 09:51:04.335   356   525 E android.hardware.audio@7.1-impl.ranchu: setConnectedState:234 failure: Result::NOT_SUPPORTED
+12-29 09:51:04.335   413   413 E APM_AudioPolicyManager: Error -38 while setting connected state 0 for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:04.335   413   413 I AudioFlinger: openOutput() this 0x728dd3624960, module 18 Device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0, SamplingRate 48000, Format 0x000001, Channels 0x3, flags 0
+12-29 09:51:04.336   356   525 D r_submix: adev_open_output_stream(address=1302740378:ap:0mixr:0)
+12-29 09:51:04.336   356   525 I r_submix: adev_open_output_stream(): about to create pipe at index 9, rate 48000, pipe size 4096
+12-29 09:51:04.336   356   525 D r_submix: submix_audio_device_create_pipe_l(addr=1302740378:ap:0mixr:0, idx=9)
+12-29 09:51:04.336   356   525 D r_submix:   now using address 1302740378:ap:0mixr:0 for route 9
+12-29 09:51:04.336   413   413 I AudioFlinger: HAL output buffer size 1024 frames, normal sink buffer size 1024 frames
+12-29 09:51:04.336   413   413 D AudioFlinger: Failed to add event callback
+12-29 09:51:04.337   413  2270 I AudioFlinger: AudioFlinger's thread 0x7290699538e0 tid=2270 ready to run
+12-29 09:51:04.337   413  2270 D AudioFlinger: ro.audio.silent is ignored since no output device is set
+12-29 09:51:04.338   356   525 I r_submix: out_standby()
+12-29 09:51:04.338   413  2270 D AudioFlinger: ro.audio.silent is ignored since no output device is set
+12-29 09:51:04.384   413  2270 D AudioFlinger: ro.audio.silent will be ignored for threads on AUDIO_DEVICE_OUT_REMOTE_SUBMIX
+12-29 09:51:04.384   413  2270 D AudioFlinger: updateHalSupportedLatencyModes_l: thread(29) status -38 supported latency modes: { }
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=3498, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=pdx, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1726262559, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=80000, cd_track_number=2d315cR, xmp=[], year=null, _data=/product/media/audio/ringtones/CANISMAJOR.ogg, _size=31170, album=ringtones, genre=null, is_alarm=0, title=Canis Major, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:974)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:814)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:488)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:640)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:604)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.$r8$lambda$1_sr46pjM8wwFdSQpMjCTR4_wfk(SQLiteQueryBuilder.java:0)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder$$ExternalSyntheticLambda4.apply(R8$$SyntheticClass:0)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:891)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:603)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$22(MediaProvider.java:5196)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.$r8$lambda$mZGNBB-NL1wGl2XhivazUsuTbqM(MediaProvider.java:0)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda46.apply(R8$$SyntheticClass:0)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:891)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:5186)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:5168)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:5637)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:5330)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2678)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:5689)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2669)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2246)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:973)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:963)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:868)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:351)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:467)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:430)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:419)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:265)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:2150)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:204)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:172)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:95)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-29 09:51:04.419  1374  1659 W ModernMediaScanner: 	at java.lang.Thread.run(Thread.java:1012)
+12-29 09:51:04.427   413  2270 D AudioFlinger: ro.audio.silent will be ignored for threads on AUDIO_DEVICE_OUT_REMOTE_SUBMIX
+12-29 09:51:04.431   541  1361 I AS.AudioService: registerAudioPolicy for android.os.BinderProxy@c2dd44e u/pid:2000/2260 with config:reg:1302740378:ap:0 Mix:0-Typ:r-Rul:4
+12-29 09:51:04.431  2260  2260 I MICPROOF_REC: REGISTER_RETURN=0
+--------- beginning of system
+12-29 09:51:04.437   541   541 I Telecom : WiredHeadsetManager: ACTION_HEADSET_PLUG event, plugged in: false, : WHC.oADA@AK4❗
+12-29 09:51:04.437   413   808 W Permission: The package name(android) provided does not correspond to the uid 2000
+12-29 09:51:04.438   413   808 D AudioFlinger: Client defaulted notificationFrames to 2180 for frameCount 4360
+12-29 09:51:04.443   356   525 E android.hardware.audio@7.1-impl.ranchu: setConnectedState:234 failure: Result::NOT_SUPPORTED
+12-29 09:51:04.443   413   413 E APM_AudioPolicyManager: Error -38 while setting connected state 0 for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:04.443   356   525 D r_submix: adev_open_input_stream(addr=1302740378:ap:0mixr:0)
+12-29 09:51:04.443   356   525 I r_submix: adev_open_input_stream(): about to create pipe at index 9, rate 48000, pipe size 4096
+12-29 09:51:04.443   356   525 D r_submix: submix_audio_device_create_pipe_l(addr=1302740378:ap:0mixr:0, idx=9)
+12-29 09:51:04.444   356   525 D r_submix:   now using address 1302740378:ap:0mixr:0 for route 9
+12-29 09:51:04.445   413  2272 I AudioFlinger: AudioFlinger's thread 0x729069e5cb88 tid=2272 ready to run
+12-29 09:51:04.445   356   525 I r_submix: in_standby()
+12-29 09:51:04.445   356   525 I r_submix: in_standby()
+12-29 09:51:04.447   356   525 D r_submix: adev_close_input_stream()
+12-29 09:51:04.448   413   413 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-29 09:51:04.448  2260  2260 I MICPROOF_REC: TRACK_PLAYING=true
+12-29 09:51:04.453   541   541 I Telecom : WiredHeadsetManager: ACTION_HEADSET_PLUG event, plugged in: false, : WHC.oADA@AK8❗
+12-29 09:51:04.521   468   963 D mediaserver: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-29 09:51:04.521   468   963 D mediaserver: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=5000, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=<unknown>, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1726262559, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=80000, cd_track_number=null, xmp=[], year=null, _data=/product/media/audio/ringtones/Hydra.ogg, _size=22924, album=ringtones, genre=null, is_alarm=0, title=Hydra, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:974)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:814)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:488)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:640)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:604)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.$r8$lambda$1_sr46pjM8wwFdSQpMjCTR4_wfk(SQLiteQueryBuilder.java:0)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder$$ExternalSyntheticLambda4.apply(R8$$SyntheticClass:0)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:891)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:603)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$22(MediaProvider.java:5196)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.$r8$lambda$mZGNBB-NL1wGl2XhivazUsuTbqM(MediaProvider.java:0)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda46.apply(R8$$SyntheticClass:0)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:891)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:5186)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:5168)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:5637)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:5330)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2678)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:5689)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2669)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2246)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:973)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:963)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:868)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:351)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:467)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:430)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:419)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:265)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:2150)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:204)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:172)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:95)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-29 09:51:04.605  1374  1659 W ModernMediaScanner: 	at java.lang.Thread.run(Thread.java:1012)
+12-29 09:51:04.628  1374  1659 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 225 items in 8068ms, 220 inserts 5 updates 0 deletes
+12-29 09:51:04.634   541  1477 E Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-29 09:51:04.634   541  1477 E Binder  : java.lang.Throwable
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.os.BinderProxy.transact(BinderProxy.java:543)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.content.ContentProviderProxy.openTypedAssetFile(ContentProviderNative.java:812)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.content.ContentResolver.openTypedAssetFileDescriptor(ContentResolver.java:2043)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.content.ContentResolver.openAssetFileDescriptor(ContentResolver.java:1858)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.content.ContentResolver.openInputStream(ContentResolver.java:1528)
+12-29 09:51:04.634   541  1477 E Binder  : 	at com.android.providers.settings.SettingsProvider.openRingtone(SettingsProvider.java:865)
+12-29 09:51:04.634   541  1477 E Binder  : 	at com.android.providers.settings.SettingsProvider.lambda$mutateSystemSetting$1(SettingsProvider.java:2041)
+12-29 09:51:04.634   541  1477 E Binder  : 	at com.android.providers.settings.SettingsProvider.$r8$lambda$GoSUyNcBSpTkjjY_Ryr8POnmkTA(SettingsProvider.java:0)
+12-29 09:51:04.634   541  1477 E Binder  : 	at com.android.providers.settings.SettingsProvider$$ExternalSyntheticLambda0.runOrThrow(R8$$SyntheticClass:0)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.os.Binder.withCleanCallingIdentity(Binder.java:550)
+12-29 09:51:04.634   541  1477 E Binder  : 	at com.android.providers.settings.SettingsProvider.mutateSystemSetting(SettingsProvider.java:2040)
+12-29 09:51:04.634   541  1477 E Binder  : 	at com.android.providers.settings.SettingsProvider.insertSystemSetting(SettingsProvider.java:1916)
+12-29 09:51:04.634   541  1477 E Binder  : 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:477)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.content.ContentProvider.call(ContentProvider.java:2704)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.content.ContentProvider$Transport.call(ContentProvider.java:633)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-29 09:51:04.634   541  1477 E Binder  : 	at android.os.Binder.execTransact(Binder.java:1444)
+12-29 09:51:04.636  1374  1659 W MediaProvider: Didn't find any volume for getVolume(/product/media/audio/ringtones/Ring_Synth_04.ogg)
+12-29 09:51:04.636  1374  1659 I MediaProvider: Open with lower FS for /product/media/audio/ringtones/Ring_Synth_04.ogg. Uid: 1000
+12-29 09:51:04.646  1374  1659 W MediaProvider: Didn't find any volume for getVolume(/product/media/audio/notifications/pixiedust.ogg)
+12-29 09:51:04.646  1374  1659 I MediaProvider: Open with lower FS for /product/media/audio/notifications/pixiedust.ogg. Uid: 1000
+12-29 09:51:04.651  1374  1659 W MediaProvider: Didn't find any volume for getVolume(/product/media/audio/alarms/Alarm_Classic.ogg)
+12-29 09:51:04.651  1374  1659 I MediaProvider: Open with lower FS for /product/media/audio/alarms/Alarm_Classic.ogg. Uid: 1000
+12-29 09:51:04.652  1374  1659 V MediaProvider: attachVolume() called for external_primary with state:null
+12-29 09:51:04.654  1374  1659 W MediaProvider: isAppCloneUserPair for user 0: false
+12-29 09:51:04.655  1374  1659 W MediaProvider: isAppCloneUserPair for user 0: false
+12-29 09:51:04.656  1374  1476 E StorageManager: Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
+12-29 09:51:04.656  1374  1476 W MediaProvider: Failed to update quota type for /storage/emulated/0/Android
+12-29 09:51:04.656  1374  1476 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Android
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2598)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:976)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:951)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.lambda$onInsert$0(MediaProvider.java:1010)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.$r8$lambda$4KU7YPdO1inr9tOLVzprJ5YcfCE(MediaProvider.java:0)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider$5$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-29 09:51:04.656  1374  1476 E StorageManager: Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
+12-29 09:51:04.656  1374  1476 W MediaProvider: Failed to update quota type for /storage/emulated/0/Android/media
+12-29 09:51:04.656  1374  1476 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Android/media
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2598)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:976)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:951)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.lambda$onInsert$0(MediaProvider.java:1010)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider$5.$r8$lambda$4KU7YPdO1inr9tOLVzprJ5YcfCE(MediaProvider.java:0)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at com.android.providers.media.MediaProvider$5$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-29 09:51:04.656  1374  1476 W MediaProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-29 09:51:04.657  1374  1659 W MediaProvider: isAppCloneUserPair for user 0: false
+12-29 09:51:04.664   541   634 D ActivityManager: freezing 1433 com.android.music
+12-29 09:51:04.665   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:04.667   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:04.667   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10104} in 2ms
+12-29 09:51:04.668  1374  1659 I MediaProvider: Scanned external_primary due to REASON_MOUNTED, found 15 items in 14ms, 3 inserts 0 updates 0 deletes
+12-29 09:51:04.669  1374  1659 I MediaProvider: End Intent { act=com.android.providers.media.action.SCAN_VOLUME (has extras) }
+12-29 09:51:04.669  1374  1659 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///... flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-29 09:51:04.669  1374  1659 I MediaProvider: Volume MediaVolume name: [external_primary] id: [emulated;0] user: [UserHandle{0}] path: [/storage/emulated/0] externallyManaged: [false] mPublicVolume: [false] already attached
+12-29 09:51:04.669  1374  1659 I MediaProvider: End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///... flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-29 09:51:04.669  1374  1659 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///... flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-29 09:51:04.669  1374  1659 I MediaProvider: Volume MediaVolume name: [external_primary] id: [emulated;0] user: [UserHandle{0}] path: [/storage/emulated/0] externallyManaged: [false] mPublicVolume: [false] already attached
+12-29 09:51:04.669  1374  1659 I MediaProvider: End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///... flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-29 09:51:04.670   541  1477 D CompatChangeReporter: Compat change id reported: 311208629; UID 10139; state: ENABLED
+12-29 09:51:04.773   415   421 W GpuWork : Failed to attach bpf program to power/gpu_work_period tracepoint [2(No such file or directory)]
+12-29 09:51:04.889  1040  1040 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1249 android.content.ContextWrapper.sendBroadcast:506 android.content.ContextWrapper.sendBroadcast:506 com.android.settings.fuelgauge.batteryusage.BootBroadcastReceiver.lambda$onReceive$0:86 com.android.settings.fuelgauge.batteryusage.BootBroadcastReceiver.$r8$lambda$NYbzklSftprvatAlISPsV0wCKqc:0 
+12-29 09:51:04.891  1040  1040 D BootBroadcastReceiver: refresh periodic job from action=com.android.settings.battery.action.PERIODIC_JOB_RECHECK
+12-29 09:51:04.892  1040  1040 D PeriodicJobManager: schedule next alarm job at Dec 29, 2026, 11:00:00
+12-29 09:51:04.893  1040  1052 W ndroid.settings: Missing inline cache for void com.android.settings.fuelgauge.batteryusage.bugreport.BatteryUsageLogUtils.writeLog(android.content.Context, com.android.settings.fuelgauge.BatteryUsageHistoricalLogEntry$Action, java.lang.String)
+12-29 09:51:04.970   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:04.970   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:04.970   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10105} in 1ms
+12-29 09:51:04.971   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:04.971   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:04.971   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20105} in 1ms
+12-29 09:51:05.087   541   634 D ActivityManager: freezing 1188 com.android.cellbroadcastreceiver
+12-29 09:51:05.089   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:05.089   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:05.089   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10068} in 1ms
+12-29 09:51:05.481  2174  2174 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification android.hardware.drm.IDrmFactory/clearkey has clients: 0
+12-29 09:51:05.481  2174  2174 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-29 09:51:05.484  2174  2174 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+--------- beginning of kernel
+12-29 09:51:05.612     0     0 I servicemanager: Notifying android.hardware.drm.IDrmFactory/clearkey they don't (previously: do) have clients when we now have no record of a client
+12-29 09:51:05.615     0     0 I servicemanager: Caller(pid=2174,uid=1013,sid=u:r:hal_drm_clearkey_aidl:s0) Unregistering android.hardware.drm.IDrmFactory/clearkey
+12-29 09:51:05.617     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-29 09:51:05.618     0     0 I init    : Service 'vendor.drm-clearkey-service' (pid 2174) exited with status 0 oneshot service took 4.797000 seconds in background
+12-29 09:51:05.620     0     0 I init    : Sending signal 9 to service 'vendor.drm-clearkey-service' (pid 2174) process group...
+12-29 09:51:05.622     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1013/pid_2174
+12-29 09:51:05.949  2260  2260 I MICPROOF_REC: MIN_BUF=3072 USE_BUF=48000
+12-29 09:51:05.954  2260  2260 D nativeloader: Load libmedia_jni.so using system ns (caller=/system/framework/framework.jar!classes2.dex): ok
+12-29 09:51:05.954  2260  2260 D MtpDeviceJNI: register_android_mtp_MtpDevice
+12-29 09:51:05.956   413   808 W Permission: The package name(android) provided does not correspond to the uid 2000
+12-29 09:51:05.956   413   808 D PermissionCache: checking android.permission.CALL_AUDIO_INTERCEPTION for uid=2000 => granted (44 us)
+12-29 09:51:05.957   356   525 D r_submix: adev_open_input_stream(addr=1302740378:ap:0mixr:0)
+12-29 09:51:05.957   356   525 I r_submix: adev_open_input_stream(): about to create pipe at index 9, rate 48000, pipe size 4096
+12-29 09:51:05.957   356   525 D r_submix: submix_audio_device_create_pipe_l(addr=1302740378:ap:0mixr:0, idx=9)
+12-29 09:51:05.957   356   525 D r_submix:   now using address 1302740378:ap:0mixr:0 for route 9
+12-29 09:51:05.958   413  2278 I AudioFlinger: AudioFlinger's thread 0x729069e5cb88 tid=2278 ready to run
+12-29 09:51:05.958   356   525 I r_submix: in_standby()
+12-29 09:51:05.958   356   525 I r_submix: in_standby()
+12-29 09:51:05.960   541  1477 E AppOps  : Bad call made by uid 1041. Package "android" does not belong to uid 2000.
+12-29 09:51:05.960   541  1477 E AppOps  : Cannot startOperation: non-application UID 2000
+12-29 09:51:05.960   541  1477 E AppOps  : Attribution not found: uid=2000 pkg=com.android.shell(null) op=RECORD_AUDIO
+12-29 09:51:05.960   413   808 E AudioPolicyInterfaceImpl: startInput permission denied: recording not allowed for attribution source AttributionSourceState{pid: 2260, uid: 2000, deviceId: 0, packageName: android, attributionTag: (null), token: binder:0x728e83625f20, renouncedPermissions: [], next: []}
+12-29 09:51:05.960   413   808 W AudioFlinger: start(56): startInput failed, status -1
+12-29 09:51:05.960   413   808 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-29 09:51:05.961  2260  2260 E AudioRecord: start(24): status -1
+12-29 09:51:06.178  1518  1518 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-29 09:51:06.220  1518  1518 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-29 09:51:06.262  1518  1518 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-29 09:51:06.279  1518  1518 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-29 09:51:06.467  2260  2260 I MICPROOF_REC: SAMPLES_READ=0
+12-29 09:51:06.469  2260  2260 I MICPROOF_REC: RESULT:NO_SAMPLES
+12-29 09:51:06.469  2260  2260 I MICPROOF_REC: RESULT:DONE
+12-29 09:51:06.469  2260  2260 D AudioTrack: stop(20): called with 78088 frames delivered
+12-29 09:51:06.469   356   525 D r_submix: adev_close_input_stream()
+12-29 09:51:06.469   541  1925 I AS.AudioService: unregisterAudioPolicy for android.os.BinderProxy@c2dd44e
+12-29 09:51:06.471   413   447 D APM_AudioPolicyMix: unregisterMix(): removing mix for dev=0x80000100 addr=1302740378:ap:0mixr:0
+12-29 09:51:06.471   356   356 E android.hardware.audio@7.1-impl.ranchu: setConnectedState:234 failure: Result::NOT_SUPPORTED
+12-29 09:51:06.471   413   447 E APM_AudioPolicyManager: Error -38 while setting connected state 2 for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:06.471   356   356 E android.hardware.audio@7.1-impl.ranchu: setConnectedState:234 failure: Result::NOT_SUPPORTED
+12-29 09:51:06.471   413   447 E APM_AudioPolicyManager: Error -38 while setting connected state 1 for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:06.472   356   356 E android.hardware.audio@7.1-impl.ranchu: setConnectedState:234 failure: Result::NOT_SUPPORTED
+12-29 09:51:06.472   413   413 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-29 09:51:06.472   413   447 E APM_AudioPolicyManager: Error -38 while setting connected state 2 for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:06.472   356   356 E android.hardware.audio@7.1-impl.ranchu: setConnectedState:234 failure: Result::NOT_SUPPORTED
+12-29 09:51:06.473   413   447 E APM_AudioPolicyManager: Error -38 while setting connected state 1 for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:06.476   413   447 W APM::AudioOutputDescriptor: close client with port ID 20 still active on output 18
+12-29 09:51:06.476   356   356 D r_submix: out_set_parameters(): shutting down MonoPipe sink
+12-29 09:51:06.497   356   356 I r_submix: out_standby()
+12-29 09:51:06.498   356   515 D r_submix: adev_close_output_stream() addr = 1302740378:ap:0mixr:0
+12-29 09:51:06.498   356   515 D r_submix: submix_audio_device_release_pipe_l(idx=9) addr=1302740378:ap:0mixr:0
+12-29 09:51:06.498   356   515 D r_submix: submix_audio_device_destroy_pipe_l(): pipe destroyed
+12-29 09:51:06.498   413   447 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-29 09:51:06.500  2260  2260 D AndroidRuntime: Shutting down VM
+12-29 09:51:06.502   541   541 I Telecom : WiredHeadsetManager: ACTION_HEADSET_PLUG event, plugged in: false, : WHC.oADR@ALA❗
+12-29 09:51:06.591   541   634 D ActivityManager: freezing 1273 com.android.carrierdefaultapp
+12-29 09:51:06.592   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:06.593   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:06.593   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10088} in 1ms
+12-29 09:51:06.744   541   813 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-29 09:51:06.746   541   572 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-29 09:51:06.747  1038  1038 D CarrierSvcBindHelper: onPackageModified: com.android.camera2
+12-29 09:51:06.748  1038  1038 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 09:51:06.751   879  1803 I PermissionControllerServiceImpl: Updating user sensitive for uid 10107
+12-29 09:51:06.752   866   866 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-29 09:51:06.759   866   866 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-29 09:51:06.759   879  1803 I PermissionControllerServiceImpl: Updating user sensitive for uid 10076
+12-29 09:51:06.759   879   927 I PermissionControllerServiceImpl: Updating user sensitive for uid 10110
+12-29 09:51:06.760   541   834 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 (has extras) }
+12-29 09:51:06.760   541   813 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-29 09:51:06.760   541   834 D ShortcutService: changing package: com.android.camera2 userId0
+12-29 09:51:06.762   879  1803 I PermissionControllerServiceImpl: Updating user sensitive for uid 10135
+12-29 09:51:06.764   541   813 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-29 09:51:06.764   866   866 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-29 09:51:06.764   866   866 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-29 09:51:06.765  1038  1038 E SmsApplication: com.android.messaging lost android:receive_wap_push:  (fixing)
+12-29 09:51:06.765   541   813 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-29 09:51:06.766   541   813 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-29 09:51:06.766   541   813 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-29 09:51:06.766   541  1760 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.766   541   943 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-29 09:51:06.766  1297  1297 D b/267448330: provider: ComponentInfo{com.android.quicksearchbox/com.android.quicksearchbox.SearchWidgetProvider}, paddedSizes: [364.0x118.545456, 364.0x117.818184, 620.36365x57.454544, 620.36365x57.454544], getMinMaxSizes: Rect(364, 57 - 620, 118)
+12-29 09:51:06.767   541  1760 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-29 09:51:06.767  1038  1038 E SmsApplication: com.android.messaging lost android:read_cell_broadcasts:  (fixing)
+12-29 09:51:06.767   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.770   541   834 D ShortcutService: handlePackageChanged: com.android.camera2 user=0
+12-29 09:51:06.770   541   834 D ShortcutService: rescanPackageIfNeeded 0@com.android.camera2, forceRescan=true , isNewApp=true
+12-29 09:51:06.770  1038  1038 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-29 09:51:06.770   541   943 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-29 09:51:06.770   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.772   541   943 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-29 09:51:06.773   541   834 D ShortcutService: Package com.android.camera2 has 0 manifest shortcut(s), and 0 share target(s)
+12-29 09:51:06.773   541   834 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 (has extras) }
+12-29 09:51:06.773   541   834 D ShortcutService: changing package: com.android.statementservice userId0
+12-29 09:51:06.773   541   834 D ShortcutService: handlePackageChanged: com.android.statementservice user=0
+12-29 09:51:06.773   541   834 D ShortcutService: rescanPackageIfNeeded 0@com.android.statementservice, forceRescan=true , isNewApp=true
+12-29 09:51:06.773   541   834 D ShortcutService: Package com.android.statementservice has 0 manifest shortcut(s), and 0 share target(s)
+12-29 09:51:06.773   541   834 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 (has extras) }
+12-29 09:51:06.773   541   834 D ShortcutService: changing package: com.android.calendar userId0
+12-29 09:51:06.773   541   834 D ShortcutService: handlePackageChanged: com.android.calendar user=0
+12-29 09:51:06.773   541   834 D ShortcutService: rescanPackageIfNeeded 0@com.android.calendar, forceRescan=true , isNewApp=true
+12-29 09:51:06.773   541   834 D ShortcutService: Package com.android.calendar has 0 manifest shortcut(s), and 0 share target(s)
+12-29 09:51:06.773   541   834 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 (has extras) }
+12-29 09:51:06.773   541   834 D ShortcutService: changing package: com.android.rkpdapp userId0
+12-29 09:51:06.773   541   834 D ShortcutService: handlePackageChanged: com.android.rkpdapp user=0
+12-29 09:51:06.774   541   834 D ShortcutService: rescanPackageIfNeeded 0@com.android.rkpdapp, forceRescan=true , isNewApp=true
+12-29 09:51:06.774   541   834 D ShortcutService: Package com.android.rkpdapp has 0 manifest shortcut(s), and 0 share target(s)
+12-29 09:51:06.774   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.776   541   541 V NotificationManagerService$NotificationAssistants: enabling notification assistant for 0: ComponentInfo{android.ext.services/android.ext.services.notification.Assistant}
+12-29 09:51:06.776   541   813 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-29 09:51:06.776   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.776   541   541 V NotificationManagerService$NotificationAssistants: Not registering ComponentInfo{android.ext.services/android.ext.services.notification.Assistant} is already bound
+12-29 09:51:06.776   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.777   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.777   879  1803 I PermissionControllerServiceImpl: Updating user sensitive for uid 10134
+12-29 09:51:06.778  1038  1202 D ImsResolver: maybeAddedImsService, packageName: com.android.camera2
+12-29 09:51:06.780   866   866 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-29 09:51:06.780   541   834 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 (has extras) }
+12-29 09:51:06.781   541   834 D ShortcutService: changing package: android.ext.services userId0
+12-29 09:51:06.781   541   834 D ShortcutService: handlePackageChanged: android.ext.services user=0
+12-29 09:51:06.781   541   834 D ShortcutService: rescanPackageIfNeeded 0@android.ext.services, forceRescan=true , isNewApp=true
+12-29 09:51:06.782   541   813 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-29 09:51:06.783   541   813 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-29 09:51:06.784   541   834 D ShortcutService: Package android.ext.services has 0 manifest shortcut(s), and 0 share target(s)
+12-29 09:51:06.784   541   834 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 (has extras) }
+12-29 09:51:06.784   541   834 D ShortcutService: changing package: com.android.settings userId0
+12-29 09:51:06.784   541   834 D ShortcutService: handlePackageChanged: com.android.settings user=0
+12-29 09:51:06.784   541   834 D ShortcutService: rescanPackageIfNeeded 0@com.android.settings, forceRescan=true , isNewApp=false
+12-29 09:51:06.785   541   834 E system_server: No package ID 7f found for resource ID 0x7f0802f0.
+12-29 09:51:06.785   541   834 E system_server: No package ID 7f found for resource ID 0x7f141889.
+12-29 09:51:06.785   541   834 E system_server: No package ID 7f found for resource ID 0x7f0802ef.
+12-29 09:51:06.785   541   834 E system_server: No package ID 7f found for resource ID 0x7f05004d.
+12-29 09:51:06.785   541   834 E system_server: No package ID 7f found for resource ID 0x7f14079f.
+12-29 09:51:06.785   541   834 E ShortcutService: Ignoring excessive intent tag.
+12-29 09:51:06.785   541   834 E system_server: No package ID 7f found for resource ID 0x7f0802ee.
+12-29 09:51:06.785   541   834 E system_server: No package ID 7f found for resource ID 0x7f14101a.
+12-29 09:51:06.786   541   834 D ShortcutService: Package com.android.settings has 3 manifest shortcut(s), and 0 share target(s)
+12-29 09:51:06.786   541   834 D ShortcutService: Package com.android.settings updated, version 35 -> 35
+12-29 09:51:06.786   541   834 D ShortcutService: Package com.android.settings: publishing manifest shortcuts
+12-29 09:51:06.786   541   834 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 (has extras) }
+12-29 09:51:06.786   541   834 D ShortcutService: changing package: com.android.devicelockcontroller userId0
+12-29 09:51:06.786   541   834 D ShortcutService: handlePackageChanged: com.android.devicelockcontroller user=0
+12-29 09:51:06.786   541   834 D ShortcutService: rescanPackageIfNeeded 0@com.android.devicelockcontroller, forceRescan=true , isNewApp=true
+12-29 09:51:06.786   541   834 D ShortcutService: Package com.android.devicelockcontroller has 0 manifest shortcut(s), and 0 share target(s)
+12-29 09:51:06.789   866   866 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-29 09:51:06.789   879  1803 I PermissionControllerServiceImpl: Updating user sensitive for uid 1000
+12-29 09:51:06.789   879  1803 I PermissionControllerServiceImpl: Updating user sensitive for uid 10128
+12-29 09:51:06.790   866   866 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-29 09:51:06.792  1297  1469 D EGL_emulation: app_time_stats: avg=1320.54ms min=117.55ms max=3401.42ms count=3
+12-29 09:51:06.796   541  1361 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-29 09:51:06.798  1297  1393 W PackageManager: Failure retrieving text 0x7f130725 in package com.android.systemui
+12-29 09:51:06.798  1297  1393 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130725
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at android.content.res.Resources.getText(Resources.java:466)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at android.app.ApplicationPackageManager.getText(ApplicationPackageManager.java:2405)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at com.android.launcher3.model.WidgetItem.<init>(WidgetItem.java:51)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at com.android.launcher3.model.WidgetsModel.update(WidgetsModel.java:175)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at com.android.launcher3.LauncherModel.lambda$refreshAndBindWidgetsAndShortcuts$7(LauncherModel.java:645)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at com.android.launcher3.LauncherModel$$ExternalSyntheticLambda1.execute(D8$$SyntheticClass:0)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at com.android.launcher3.LauncherModel.lambda$enqueueModelUpdateTask$4(LauncherModel.java:601)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at com.android.launcher3.LauncherModel.$r8$lambda$SKXi6XTQCzp7YD319ivtcCq0ZGc(Unknown Source:0)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at com.android.launcher3.LauncherModel$$ExternalSyntheticLambda10.run(D8$$SyntheticClass:0)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at android.os.Looper.loop(Looper.java:317)
+12-29 09:51:06.798  1297  1393 W PackageManager: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-29 09:51:06.799   541   943 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-29 09:51:06.800   541   943 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-29 09:51:06.802  1038  1038 D CarrierSvcBindHelper: onPackageModified: com.android.statementservice
+12-29 09:51:06.806  1038  1038 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 09:51:06.815  1038  1038 E SmsApplication: com.android.messaging lost android:receive_wap_push:  (fixing)
+12-29 09:51:06.815   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.816  1038  1038 E SmsApplication: com.android.messaging lost android:read_cell_broadcasts:  (fixing)
+12-29 09:51:06.817   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.818  1038  1038 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-29 09:51:06.823   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.823   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.823   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.824   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.824   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.826  1038  1038 D CarrierSvcBindHelper: onPackageModified: com.android.calendar
+12-29 09:51:06.826  1038  1202 D ImsResolver: maybeAddedImsService, packageName: com.android.statementservice
+12-29 09:51:06.826  1038  1038 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 09:51:06.827  1038  1038 E SmsApplication: com.android.messaging lost android:receive_wap_push:  (fixing)
+12-29 09:51:06.827   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.827  1038  1038 E SmsApplication: com.android.messaging lost android:read_cell_broadcasts:  (fixing)
+12-29 09:51:06.827   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.828   541   634 D ActivityManager: freezing 1450 com.android.sdksetup
+12-29 09:51:06.828   541   572 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-29 09:51:06.829   541   541 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:51:06.829  1297  1393 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.android.camera2]
+12-29 09:51:06.830  1038  1038 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-29 09:51:06.830   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.831   541   634 D ActivityManager: freezing 1396 com.android.printspooler
+12-29 09:51:06.831   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.833   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.834   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.834   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.834   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:06.835   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:06.835   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10116} in 1ms
+12-29 09:51:06.835   541   572 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-29 09:51:06.836  1038  1038 D CarrierSvcBindHelper: onPackageModified: com.android.rkpdapp
+12-29 09:51:06.836  1038  1038 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 09:51:06.836  1038  1202 D ImsResolver: maybeAddedImsService, packageName: com.android.calendar
+12-29 09:51:06.839  1038  1038 E SmsApplication: com.android.messaging lost android:receive_wap_push:  (fixing)
+12-29 09:51:06.839   541   943 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.841  1038  1038 E SmsApplication: com.android.messaging lost android:read_cell_broadcasts:  (fixing)
+12-29 09:51:06.841   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.842  1038  1038 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-29 09:51:06.842   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.842   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.843   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.843   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.843   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.844  1038  1038 D CarrierSvcBindHelper: onPackageModified: android.ext.services
+12-29 09:51:06.844  1038  1202 D ImsResolver: maybeAddedImsService, packageName: com.android.rkpdapp
+12-29 09:51:06.844   541   572 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-29 09:51:06.845  1038  1038 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 09:51:06.845   541   541 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:51:06.845   541   572 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-29 09:51:06.846   541   572 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-29 09:51:06.846   541   541 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:51:06.847   541   572 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-29 09:51:06.851  1038  1038 E SmsApplication: com.android.messaging lost android:receive_wap_push:  (fixing)
+12-29 09:51:06.851   541  1760 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.853  1038  1038 E SmsApplication: com.android.messaging lost android:read_cell_broadcasts:  (fixing)
+12-29 09:51:06.853   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.853  1038  1038 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-29 09:51:06.853   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.854   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.854   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.854   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.854   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.855  1038  1038 D CarrierSvcBindHelper: onPackageModified: com.android.settings
+12-29 09:51:06.855  1038  1038 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 09:51:06.856  1038  1202 D ImsResolver: maybeAddedImsService, packageName: android.ext.services
+12-29 09:51:06.856   541   572 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-29 09:51:06.856   541   541 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:51:06.857  1038  1038 E SmsApplication: com.android.messaging lost android:receive_wap_push:  (fixing)
+12-29 09:51:06.858   541  1760 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.858  1038  1038 E SmsApplication: com.android.messaging lost android:read_cell_broadcasts:  (fixing)
+12-29 09:51:06.858   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.862  1038  1038 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-29 09:51:06.862   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.862   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.863   541   572 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-29 09:51:06.863   541   572 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-29 09:51:06.865   541   541 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:51:06.865   541   559 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.865   541  1361 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.865   541  1760 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.869   541   572 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-29 09:51:06.873   541   572 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-29 09:51:06.873   541   541 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:51:06.874   541   572 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-29 09:51:06.874  1038  1038 D CarrierSvcBindHelper: onPackageModified: com.android.devicelockcontroller
+12-29 09:51:06.875  1038  1038 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 09:51:06.877  1038  1202 D ImsResolver: maybeAddedImsService, packageName: com.android.settings
+12-29 09:51:06.877   541   572 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-29 09:51:06.877   541   541 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:51:06.881  1038  1038 E SmsApplication: com.android.messaging lost android:receive_wap_push:  (fixing)
+12-29 09:51:06.881   541   995 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.882   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:06.882   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:06.882   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10083} in 1ms
+12-29 09:51:06.882  1038  1038 E SmsApplication: com.android.messaging lost android:read_cell_broadcasts:  (fixing)
+12-29 09:51:06.885   541   995 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10113, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.885  1038  1038 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-29 09:51:06.885   541   995 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.885   541   995 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.885   541   995 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.886   541   995 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.886   541   995 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-29 09:51:06.887  1038  1202 D ImsResolver: maybeAddedImsService, packageName: com.android.devicelockcontroller
+12-29 09:51:06.887  1297  1297 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+12-29 09:51:06.895   541   834 D ShortcutService: Saving package item com.android.settings to /data/system_ce/0/shortcut_service/packages/com.android.settings.xml
+12-29 09:51:06.897   541   572 D ShortcutService: Getting shortcuts for launcher= com.android.launcher3user=0 pkg=com.android.settings
+12-29 09:51:06.902  1297  1393 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.android.statementservice]
+12-29 09:51:06.903  1297  1393 W AllAppsList: updatePromiseInstallInfo: no Activities matched updated package, removing all apps from package=com.android.statementservice
+12-29 09:51:06.904  1297  1393 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.android.calendar]
+12-29 09:51:06.906   541   572 D ShortcutService: Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=com.android.settings
+12-29 09:51:06.920   541   555 I system_server: Background concurrent mark compact GC freed 20MB AllocSpace bytes, 64(1640KB) LOS objects, 49% free, 18MB/36MB, paused 563us,827us total 167.395ms
+12-29 09:51:06.920   541   556 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-29 09:51:06.921   541   556 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-29 09:51:06.923  1297  1297 D View    : ---- ST:requestLayout 
+12-29 09:51:06.923  1297  1297 D View    : requestLayout : getStackTrace(Thread.java:1841) <- printStackStrace(View.java:27969) <- requestLayout(View.java:27999) <- requestLayout(View.java:28020) <- requestLayout(View.java:28020) <- requestLayout(View.java:28020) <- requestLayout(BubbleTextView.java:1155) <- checkForRelayout(TextView.java:11680) <- setText(TextView.java:7467) <- setText(TextView.java:7282) <- setText(TextView.java:7220) <- applyLabel(BubbleTextView.java:486) <- applyIconAndLabel(BubbleTextView.java:458) <- applyFromWorkspaceItem(BubbleTextView.java:393) <- lambda$updateWorkspaceItems$0(LauncherBindableItemsContainer.java:55) <- evaluate(D8$$SyntheticClass:0) <- mapOverItems(TaskbarModelCallbacks.java:174) <- updateWorkspaceItems(LauncherBindableItemsContainer.java:71) <- bindWorkspaceItemsChanged(TaskbarModelCallbacks.java:161) <- execute(ModelTaskController.kt:58) <- 
+12-29 09:51:06.927   541   557 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIME/LatinIME.apk' with 1 weak references
+12-29 09:51:06.927   541   557 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/AccessibilityMenu/AccessibilityMenu.apk' with 1 weak references
+12-29 09:51:06.927   541   557 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+12-29 09:51:06.928   541   557 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk' with 1 weak references
+12-29 09:51:06.928   541   557 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Calendar/Calendar.apk' with 1 weak references
+12-29 09:51:06.928   541   557 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/DeskClock/DeskClock.apk' with 1 weak references
+12-29 09:51:06.928   541   557 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Gallery2/Gallery2.apk' with 1 weak references
+12-29 09:51:06.928   541   557 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/messaging/messaging.apk' with 1 weak references
+12-29 09:51:06.928   541   557 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/Settings/Settings.apk' with 1 weak references
+12-29 09:51:06.959  1297  1297 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+12-29 09:51:06.960  1297  1393 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.android.rkpdapp]
+12-29 09:51:06.961  1297  1393 W AllAppsList: updatePromiseInstallInfo: no Activities matched updated package, removing all apps from package=com.android.rkpdapp
+12-29 09:51:06.961  1297  1393 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[android.ext.services]
+12-29 09:51:06.962  1297  1393 W AllAppsList: updatePromiseInstallInfo: no Activities matched updated package, removing all apps from package=android.ext.services
+12-29 09:51:06.962  1297  1393 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.android.settings]
+12-29 09:51:06.987  1297  1297 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+12-29 09:51:06.987  1297  1393 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.android.devicelockcontroller]
+12-29 09:51:06.988  1297  1393 W AllAppsList: updatePromiseInstallInfo: no Activities matched updated package, removing all apps from package=com.android.devicelockcontroller
+12-29 09:51:07.449   541   565 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-29 09:51:09.216   541   943 W OverlayManager: service 'idmap' died
+12-29 09:51:09.348     0     0 I init    : Sending signal 9 to service 'idmap2d' (pid 1769) process group...
+12-29 09:51:09.350     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_1769
+12-29 09:51:09.351     0     0 I init    : Control message: Processed ctl.stop for 'idmap2d' from pid: 541 (system_server)
+12-29 09:51:09.352     0     0 I init    : Service 'idmap2d' (pid 1769) received signal 9
+12-29 09:51:09.353     0     0 I init    : Sending signal 9 to service 'idmap2d' (pid 1769) process group...
+12-29 09:51:09.354     0     0 E libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_1000/pid_1769/cgroup.kill: No such file or directory
+12-29 09:51:09.356     0     0 E libprocessgroup: Failed to open /sys/fs/cgroup/uid_1000/pid_1769/cgroup.procs: No such file or directory
+12-29 09:51:09.462   168   922 I keystore2: system/security/keystore2/watchdog/src/lib.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-29 09:51:09.978   541   634 D ActivityManager: freezing 1740 com.android.quicksearchbox
+12-29 09:51:09.980   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:09.980   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:09.980   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10105} in 1ms
+12-29 09:51:10.481   673   719 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-29 09:51:10.481   673   719 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-29 09:51:10.483   673   719 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-29 09:51:10.612     0     0 I servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+12-29 09:51:10.615     0     0 I servicemanager: Caller(pid=673,uid=1082,sid=u:r:artd:s0) Unregistering artd
+12-29 09:51:10.616     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-29 09:51:10.619     0     0 I init    : Service 'artd' (pid 673) exited with status 0 oneshot service took 29.250000 seconds in background
+12-29 09:51:10.620     0     0 I init    : Sending signal 9 to service 'artd' (pid 673) process group...
+12-29 09:51:10.622     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1082/pid_673
+12-29 09:51:10.658   541   572 D OomAdjuster: Not killing cached processes
+12-29 09:51:12.204   541   777 D WifiConfigStore: Writing to stores completed in 3 ms.
+12-29 09:51:12.360   541   634 D ActivityManager: freezing 1665 com.android.externalstorage
+12-29 09:51:12.361   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:12.362   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:12.362   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10064} in 1ms
+12-29 09:51:14.125   541   844 I SdkSandboxManager: Reconciling sdk data package directories for 0
+12-29 09:51:15.169   541  1361 D WifiNl80211Manager: Scan result ready event
+12-29 09:51:15.169   541  1361 D WifiNative: Scan result ready event
+12-29 09:51:15.171   541   777 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-29 09:51:16.604   541   625 D OomAdjuster: Not killing cached processes
+12-29 09:51:16.833   879   885 W ssioncontroller: ApkAssets: Deleting an ApkAssets object '<empty> and /system/framework/framework-res.apk' with 1 weak references
+12-29 09:51:16.837   347   347 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-29 09:51:17.571   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:17.571   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:17.571   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10101} in 0ms
+12-29 09:51:17.572   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:17.572   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:17.572   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20101} in 1ms
+12-29 09:51:17.939  1251  1259 W d.process.acore: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Contacts/Contacts.apk' with 1 weak references
+12-29 09:51:18.223   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:18.224   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:18.224   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10067} in 1ms
+12-29 09:51:18.224   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:18.225   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:18.225   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20067} in 1ms
+12-29 09:51:18.317   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:18.317   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:18.317   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10113} in 0ms
+12-29 09:51:18.318   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:18.318   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:18.318   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20113} in 1ms
+12-29 09:51:18.322   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:18.322   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:18.322   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10110} in 1ms
+12-29 09:51:18.323   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:18.323   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:18.323   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20110} in 1ms
+12-29 09:51:18.887   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:18.887   541   784 D InetDiagMessage: Destroyed 1 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:18.888   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10076} in 2ms
+12-29 09:51:18.888   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:18.889   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:18.889   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20076} in 1ms
+12-29 09:51:19.054   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:19.055   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:19.055   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10107} in 1ms
+12-29 09:51:19.055   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:19.056   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:19.056   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20107} in 1ms
+12-29 09:51:19.202   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:19.203   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:19.203   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10132} in 1ms
+12-29 09:51:19.203   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:19.203   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:19.203   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20132} in 0ms
+12-29 09:51:20.201   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:20.202   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:20.202   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10131} in 1ms
+12-29 09:51:20.202   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:20.203   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:20.203   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20131} in 1ms
+12-29 09:51:20.478   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:20.479   541   784 D InetDiagMessage: Destroyed 2 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:20.479   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10135} in 1ms
+12-29 09:51:20.479   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:20.480   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:20.480   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={20135} in 1ms
+12-29 09:51:22.214  1719  1729 W putmethod.latin: Cleared Reference was only reachable from finalizer (only reported once)
+12-29 09:51:24.886   541   573 D OomAdjuster: Not killing cached processes
+12-29 09:51:24.886  1040  1040 D BatteryUsageBroadcastReceiver: onReceive:android.intent.action.BATTERY_LEVEL_CHANGED
+12-29 09:51:24.887  1040  1040 D BatteryUsageBroadcastReceiver: fetch data because of event: ACTION_BATTERY_LEVEL_CHANGED
+12-29 09:51:24.887  1040  1040 D BatteryUsageBroadcastReceiver: cancel sendBroadcastToFetchUsageData when broadcastDelay is 2339998ms.
+12-29 09:51:25.251   541   634 D ActivityManager: freezing 1518 com.android.documentsui
+12-29 09:51:25.253   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:25.253   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:25.253   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10062} in 1ms
+12-29 09:51:27.387   541   634 D ActivityManager: freezing 1827 com.android.traceur
+12-29 09:51:27.389   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:27.389   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:27.389   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10094} in 1ms
+12-29 09:51:27.549   541   634 D ActivityManager: freezing 1168 com.android.cellbroadcastreceiver.module
+12-29 09:51:27.550   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:27.551   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:27.551   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 2ms
+12-29 09:51:28.226   541   634 D ActivityManager: freezing 1589 com.android.managedprovisioning
+12-29 09:51:28.227   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:28.227   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:28.227   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10067} in 1ms
+12-29 09:51:28.316   541   634 D ActivityManager: freezing 1419 com.android.messaging
+12-29 09:51:28.318   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:28.318   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:28.318   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10113} in 1ms
+12-29 09:51:28.348   541   634 D ActivityManager: freezing 1886 com.android.calendar
+12-29 09:51:28.349   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:28.349   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:28.349   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10110} in 1ms
+12-29 09:51:28.803   541   634 D ActivityManager: freezing 1934 .adservices
+12-29 09:51:28.858   541   634 D ActivityManager: freezing 1638 com.android.providers.calendar
+12-29 09:51:28.859   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:28.859   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:28.860   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10079} in 0ms
+12-29 09:51:28.886   541   634 D ActivityManager: freezing 1776 com.android.statementservice
+12-29 09:51:28.887   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:28.887   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:28.887   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10076} in 1ms
+12-29 09:51:28.978   541   634 D ActivityManager: freezing 1971 com.android.imsserviceentitlement
+12-29 09:51:28.979   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:28.979   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:28.980   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 0ms
+12-29 09:51:29.053   541   634 D ActivityManager: freezing 1994 com.android.camera2
+12-29 09:51:29.054   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:29.055   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:29.055   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10107} in 1ms
+12-29 09:51:29.113   541   634 D ActivityManager: freezing 2033 com.android.dynsystem:dynsystem
+12-29 09:51:29.113   541   634 D ActivityManager: freezing 2011 com.android.dynsystem
+12-29 09:51:29.113   541   634 D ActivityManager: freezing 1500 com.android.keychain
+12-29 09:51:29.114   541   634 D ActivityManager: freezing 1804 com.android.localtransport
+12-29 09:51:29.202   541   634 D ActivityManager: freezing 2023 com.android.federatedcompute.services
+12-29 09:51:29.203   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:29.203   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:29.203   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10132} in 1ms
+12-29 09:51:30.151   541  1760 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=65266 mSleepTimeMs=0 mIdleTimeMs=65265 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-29 09:51:30.165   347   347 I netd    : tetherGetStats() -> {[]} <0.43ms>
+12-29 09:51:30.205   541   634 D ActivityManager: freezing 2086 com.android.ondevicepersonalization.services
+12-29 09:51:30.206   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:30.207   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:30.207   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10131} in 1ms
+12-29 09:51:30.366   541   634 D ActivityManager: freezing 2105 com.android.packageinstaller
+12-29 09:51:30.367   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:30.368   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:30.368   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10065} in 1ms
+12-29 09:51:30.478   541   634 D ActivityManager: freezing 2128 com.android.rkpdapp
+12-29 09:51:30.479   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:30.479   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:30.479   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10135} in 1ms
+12-29 09:51:30.547   541   784 D ConnectivityService: handleLingerComplete for [100 CELLULAR]
+12-29 09:51:30.547   541   784 I ConnectivityService: Update capabilities for net 100 : -FOREGROUND
+12-29 09:51:30.549   347   347 I netd    : networkSetPermissionForNetwork(100, 1) <1.84ms>
+12-29 09:51:30.733   541   634 D ActivityManager: freezing 2147 com.android.shell
+12-29 09:51:30.733   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:30.734   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:30.734   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={2000} in 1ms
+12-29 09:51:32.848   541  1760 D OomAdjuster: Not killing cached processes
+12-29 09:51:32.869   347   347 I netd    : tetherGetStats() -> {[]} <0.41ms>
+12-29 09:51:34.624     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-29 09:51:34.897   541   634 D ActivityManager: freezing 1040 com.android.settings
+12-29 09:51:35.173   541   853 D WifiNl80211Manager: Scan result ready event
+12-29 09:51:35.173   541   853 D WifiNative: Scan result ready event
+12-29 09:51:35.175   541   777 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-29 09:51:37.074   541   777 E WifiHealthMonitor:  Hit PackageManager exception
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: android.content.pm.PackageManager$NameNotFoundException: No module info for package: com.android.wifi
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at android.app.ApplicationPackageManager.getModuleInfo(ApplicationPackageManager.java:1215)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.getWifiStackVersion(WifiHealthMonitor.java:369)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.extractCurrentSoftwareBuildInfo(WifiHealthMonitor.java:590)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.postBootSwBuildCheck(WifiHealthMonitor.java:525)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.postBootDetectionHandler(WifiHealthMonitor.java:516)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.-$$Nest$mpostBootDetectionHandler(WifiHealthMonitor.java:0)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor$2.onAlarm(WifiHealthMonitor.java:192)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at android.app.AlarmManager$ListenerWrapper.run(AlarmManager.java:375)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at com.android.server.wifi.RunnerHandler.dispatchMessage(RunnerHandler.java:124)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at android.os.Looper.loop(Looper.java:317)
+12-29 09:51:37.074   541   777 E WifiHealthMonitor: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-29 09:51:40.583   541  1760 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+12-29 09:51:42.858   541   634 D ActivityManager: freezing 879 com.android.permissioncontroller
+12-29 09:51:42.859   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:51:42.860   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:51:42.860   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10147} in 1ms
+12-29 09:51:43.184   866   973 D EGL_emulation: app_time_stats: avg=5754.80ms min=32.09ms max=39569.26ms count=7
+12-29 09:51:45.772   541   854 D OomAdjuster: Not killing cached processes
+12-29 09:51:45.773   541   854 D ActivityManager: sync unfroze 879 com.android.permissioncontroller for 6
+12-29 09:51:45.797   347   347 I netd    : tetherGetStats() -> {[]} <0.36ms>
+12-29 09:51:45.803   541  1760 W ProcessStats: Tracking association SourceState{fd26850 system/1000 ImpFg #499} whose proc state 5 is better than process ProcessState{8100341 com.android.permissioncontroller/10147 pkg=com.android.permissioncontroller} proc state 14 (0 skipped)
+12-29 09:51:45.804   879  2311 I PermissionControllerServiceImpl: Updating user sensitive for user 0
+12-29 09:51:45.813   541   853 W ParceledListSlice: Element #52 is 139688 bytes.
+12-29 09:51:45.813   541   853 W ParceledListSlice: Overly large reply size: 190836
+12-29 09:51:45.816   541  1760 W ParceledListSlice: Element #157 is 29228 bytes.
+12-29 09:51:55.854   541   854 D OomAdjuster: Not killing cached processes
+12-29 09:51:55.869   347   347 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-29 09:51:57.059   541  1106 I DeviceLockControllerConnectorImpl: Unbinding DeviceLockControllerService
+12-29 09:51:57.059   541  1106 I DeviceLockControllerConnectorImpl: Unbinding com.android.devicelockcontroller/.DeviceLockControllerService
+12-29 09:51:57.073   347   347 I netd    : tetherGetStats() -> {[]} <0.38ms>
+12-29 09:52:00.041   866   973 D EGL_emulation: app_time_stats: avg=16857.21ms min=16857.21ms max=16857.21ms count=1
+12-29 09:52:05.881   541   634 D ActivityManager: freezing 879 com.android.permissioncontroller
+12-29 09:52:05.882   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:52:05.882   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:52:05.882   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10147} in 1ms
+12-29 09:52:07.061   541   634 D ActivityManager: freezing 1788 com.android.devicelockcontroller
+12-29 09:52:07.062   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-29 09:52:07.063   541   784 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-29 09:52:07.063   541   784 D InetDiagMessage: Destroyed live tcp sockets for uids={10128} in 2ms
+12-29 09:52:08.705   541   784 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:52:13.184   866   973 D EGL_emulation: app_time_stats: avg=13142.31ms min=13142.31ms max=13142.31ms count=1
+12-29 09:52:15.173   541  1760 D WifiNl80211Manager: Scan result ready event
+12-29 09:52:15.173   541  1760 D WifiNative: Scan result ready event
+12-29 09:52:15.174   541   777 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-29 09:52:15.930   347  2103 I resolv  :  SSL_connect returned -1 with mark 0xf0065
+12-29 09:52:15.930   347  2103 W resolv  : SSL_connect ssl error =5, mark 0xf0065: Connection refused
+12-29 09:52:15.930   347  2103 W resolv  : TLS Handshake failed
+12-29 09:52:15.930   347  2103 W resolv  : query failed
+12-29 09:52:15.930   347  2103 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-29 09:52:15.930   347  2103 W resolv  : Validation failed
+12-29 09:52:17.717   541   784 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:52:34.624     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-29 09:52:47.757   541   784 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 09:53:00.039   866   973 D EGL_emulation: app_time_stats: avg=46855.25ms min=46855.25ms max=46855.25ms count=1
+12-29 09:53:34.291     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2313 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

@@ -1,0 +1,11 @@
+UID=2000
+SDK=35 RELEASE=15
+REGISTER_RETURN=0
+TRACK_PLAYING=true
+MIN_BUF=3072 USE_BUF=48000
+SAMPLES_READ=0
+RESULT:NO_SAMPLES
+RESULT:DONE
+exit=124
+adb: error: failed to stat remote object '/data/local/tmp/micproof-rec.wav': No such file or directory
+ls: cannot access 'shots/micproof-rec.wav': No such file or directory

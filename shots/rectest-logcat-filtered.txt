@@ -1,0 +1,33 @@
+12-29 09:51:04.296  2260  2260 I MICPROOF_REC: UID=2000
+12-29 09:51:04.297  2260  2260 I MICPROOF_REC: SDK=35 RELEASE=15
+12-29 09:51:04.335   413   413 D APM_AudioPolicyMix: registerMix(): adding mix for dev=0x80000100 addr=1302740378:ap:0mixr:0
+12-29 09:51:04.335   413   413 E APM_AudioPolicyManager: Error -38 while setting connected state 0 for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:04.335   413   413 I AudioFlinger: openOutput() this 0x728dd3624960, module 18 Device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0, SamplingRate 48000, Format 0x000001, Channels 0x3, flags 0
+12-29 09:51:04.336   413   413 I AudioFlinger: HAL output buffer size 1024 frames, normal sink buffer size 1024 frames
+12-29 09:51:04.336   413   413 D AudioFlinger: Failed to add event callback
+12-29 09:51:04.337   413  2270 I AudioFlinger: AudioFlinger's thread 0x7290699538e0 tid=2270 ready to run
+12-29 09:51:04.337   413  2270 D AudioFlinger: ro.audio.silent is ignored since no output device is set
+12-29 09:51:04.338   413  2270 D AudioFlinger: ro.audio.silent is ignored since no output device is set
+12-29 09:51:04.384   413  2270 D AudioFlinger: ro.audio.silent will be ignored for threads on AUDIO_DEVICE_OUT_REMOTE_SUBMIX
+12-29 09:51:04.384   413  2270 D AudioFlinger: updateHalSupportedLatencyModes_l: thread(29) status -38 supported latency modes: { }
+12-29 09:51:04.427   413  2270 D AudioFlinger: ro.audio.silent will be ignored for threads on AUDIO_DEVICE_OUT_REMOTE_SUBMIX
+12-29 09:51:04.431   541  1361 I AS.AudioService: registerAudioPolicy for android.os.BinderProxy@c2dd44e u/pid:2000/2260 with config:reg:1302740378:ap:0 Mix:0-Typ:r-Rul:4
+12-29 09:51:04.431  2260  2260 I MICPROOF_REC: REGISTER_RETURN=0
+12-29 09:51:04.438   413   808 D AudioFlinger: Client defaulted notificationFrames to 2180 for frameCount 4360
+12-29 09:51:04.443   413   413 E APM_AudioPolicyManager: Error -38 while setting connected state 0 for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:04.445   413  2272 I AudioFlinger: AudioFlinger's thread 0x729069e5cb88 tid=2272 ready to run
+12-29 09:51:04.448  2260  2260 I MICPROOF_REC: TRACK_PLAYING=true
+12-29 09:51:05.949  2260  2260 I MICPROOF_REC: MIN_BUF=3072 USE_BUF=48000
+12-29 09:51:05.958   413  2278 I AudioFlinger: AudioFlinger's thread 0x729069e5cb88 tid=2278 ready to run
+12-29 09:51:05.960   413   808 E AudioPolicyInterfaceImpl: startInput permission denied: recording not allowed for attribution source AttributionSourceState{pid: 2260, uid: 2000, deviceId: 0, packageName: android, attributionTag: (null), token: binder:0x728e83625f20, renouncedPermissions: [], next: []}
+12-29 09:51:05.960   413   808 W AudioFlinger: start(56): startInput failed, status -1
+12-29 09:51:05.961  2260  2260 E AudioRecord: start(24): status -1
+12-29 09:51:06.467  2260  2260 I MICPROOF_REC: SAMPLES_READ=0
+12-29 09:51:06.469  2260  2260 I MICPROOF_REC: RESULT:NO_SAMPLES
+12-29 09:51:06.469  2260  2260 I MICPROOF_REC: RESULT:DONE
+12-29 09:51:06.469   541  1925 I AS.AudioService: unregisterAudioPolicy for android.os.BinderProxy@c2dd44e
+12-29 09:51:06.471   413   447 D APM_AudioPolicyMix: unregisterMix(): removing mix for dev=0x80000100 addr=1302740378:ap:0mixr:0
+12-29 09:51:06.471   413   447 E APM_AudioPolicyManager: Error -38 while setting connected state 2 for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:06.471   413   447 E APM_AudioPolicyManager: Error -38 while setting connected state 1 for device AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:06.472   413   447 E APM_AudioPolicyManager: Error -38 while setting connected state 2 for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
+12-29 09:51:06.473   413   447 E APM_AudioPolicyManager: Error -38 while setting connected state 1 for device AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:1302740378:ap:0mixr:0
