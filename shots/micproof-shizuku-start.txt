@@ -1,9 +1,9 @@
-apk=/data/app/~~ZZt56subO1jwHvFU05s7nA==/moe.shizuku.privileged.api-tn_IUF4MQoetYKeITtsxwg==/base.apk dir=/data/app/~~ZZt56subO1jwHvFU05s7nA==/moe.shizuku.privileged.api-tn_IUF4MQoetYKeITtsxwg== abi=x86_64
+apk=/data/app/~~Eg7H-b3zS-UnzkfeVT0TUQ==/moe.shizuku.privileged.api-g9XPqnVy6B5XCcxcVXnTtQ==/base.apk dir=/data/app/~~Eg7H-b3zS-UnzkfeVT0TUQ==/moe.shizuku.privileged.api-g9XPqnVy6B5XCcxcVXnTtQ== abi=x86_64
 info: starter begin
 info: killing old process...
-info: apk path is /data/app/~~ZZt56subO1jwHvFU05s7nA==/moe.shizuku.privileged.api-tn_IUF4MQoetYKeITtsxwg==/base.apk
+info: apk path is /data/app/~~Eg7H-b3zS-UnzkfeVT0TUQ==/moe.shizuku.privileged.api-g9XPqnVy6B5XCcxcVXnTtQ==/base.apk
 info: starting server...
-info: shizuku_server pid is 2361
+info: shizuku_server pid is 2399
 info: shizuku_starter exit with 0
-shell         2361     1   13033748 120248 do_epoll_wait       0 S shizuku_server
-u0_a141       2383   326   13667748 100196 0                   0 S moe.shizuku.privileged.api
+shell         2399     1   13230356 120124 do_epoll_wait       0 S shizuku_server
+u0_a141       2418   325   13866388 100092 0                   0 S moe.shizuku.privileged.api

@@ -1,5 +1,22 @@
-Starting: Intent { cmp=moe.shizuku.privileged.api/.MainActivity }
-Error type 3
-Error: Activity class {moe.shizuku.privileged.api/moe.shizuku.privileged.api.MainActivity} does not exist.
-shell         2361     1   13033748 120248 do_epoll_wait       0 S shizuku_server
-u0_a141       2383   326   13667748 100196 0                   0 S moe.shizuku.privileged.api
+-- resolve activity
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+moe.shizuku.privileged.api/moe.shizuku.manager.MainActivity
+ACT=moe.shizuku.privileged.api/moe.shizuku.manager.MainActivity
+Starting: Intent { cmp=moe.shizuku.privileged.api/moe.shizuku.manager.MainActivity }
+-- shizuku ui texts
+text=""
+text="Authorized 0 applications"
+text="On Android 11 or above, you can enable Wireless debugging and start Shizuku directly from your device, without connecting to a computer.&#10;&#10;Please view the step-by-step guide first."
+text="Pairing"
+text="Run commands through Shizuku in terminal apps you like"
+text="Shizuku is running"
+text="Shizuku"
+text="Start by connecting to a computer"
+text="Start via Wireless debugging"
+text="Start"
+text="Step-by-step guide"
+text="Tap to manage authorized apps"
+text="Use Shizuku in terminal apps"
+text="Version 13.5, adb"
+shell         2399     1   13231404 120776 do_epoll_wait       0 S shizuku_server
+u0_a141       2418   325   13938916 147560 0                   0 S moe.shizuku.privileged.api
