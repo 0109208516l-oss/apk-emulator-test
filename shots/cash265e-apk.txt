@@ -1,0 +1,2 @@
+package=com.manhazem.felousy
+activity=com.manhazem.felousy.MainActivity
