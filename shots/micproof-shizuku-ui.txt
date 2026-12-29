@@ -1,0 +1,5 @@
+Starting: Intent { cmp=moe.shizuku.privileged.api/.MainActivity }
+Error type 3
+Error: Activity class {moe.shizuku.privileged.api/moe.shizuku.privileged.api.MainActivity} does not exist.
+shell         2361     1   13033748 120248 do_epoll_wait       0 S shizuku_server
+u0_a141       2383   326   13667748 100196 0                   0 S moe.shizuku.privileged.api
