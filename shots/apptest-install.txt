@@ -1,0 +1,5 @@
+Performing Streamed Install
+Success
+      android.permission.RECORD_AUDIO
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+micproof-inject.jar: 1 file pushed, 0 skipped. 70.5 MB/s (10464 bytes in 0.000s)
