@@ -69,6 +69,9 @@ run_one() {
   adb shell am start -W -n $PKG/$PKG.MainActivity >/dev/null 2>&1 || true
   sleep 25
   adb exec-out screencap -p > shots/$LABEL.png || true
+  echo "===== $LABEL home screen ====="
+  python3 ./cash-labels.py || true
+  adb logcat -d -t 300 2>/dev/null | grep -i -E "FATAL|AndroidRuntime|com.manhazem.felousy" | tail -15
   echo "===== $LABEL prefs after ====="
   adb shell "cat $PREFS"
   echo "===== $LABEL app data dir ====="
