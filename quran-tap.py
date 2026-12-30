@@ -56,6 +56,8 @@ def tap_desc(word):
     xml = sh("cat shots/ui-tap.xml")
     for node in re.finditer(r"<node[^>]*>", xml):
         tag = node.group(0)
+        if 'clickable="true"' not in tag and 'Button' not in tag:
+            continue
         label = ""
         for attr in ("content-desc", "text"):
             m = re.search(attr + r'="([^"]*)"', tag)
