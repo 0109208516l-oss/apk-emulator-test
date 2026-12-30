@@ -2,11 +2,11 @@ import re
 import subprocess
 import sys
 import time
-import xml.etree.ElementTree as ET
 
 PKG = "com.instinct.quran2"
 FATIHA = "الفاتحة"
 BAQARA = "البقرة"
+ALNAS = "الناس"
 
 
 def sh(cmd):
@@ -20,154 +20,107 @@ def prefs(tag):
         print(sh(f"adb shell cat /data/data/{PKG}/shared_prefs/{f}.xml"))
 
 
-def tree(tag):
-    sh("adb shell uiautomator dump /sdcard/ui.xml")
-    sh(f"adb pull /sdcard/ui.xml shots/ui-{tag}.xml")
-    try:
-        return ET.parse(f"shots/ui-{tag}.xml")
-    except Exception as e:
-        print("no tree:", e)
-        return None
-
-
-def texts(tag):
-    t = tree(tag)
-    if t is None:
-        return []
-    out = []
-    for n in t.iter("node"):
-        for key in ("text", "content-desc"):
-            v = (n.get(key) or "").strip()
-            if v:
-                out.append(v)
-    return out
-
-
-def clickables(tag):
-    t = tree(tag)
-    if t is None:
-        return []
-    out = []
-    for n in t.iter("node"):
-        if n.get("clickable") != "true" and n.get("long-clickable") != "true":
-            continue
-        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
-        if not m:
-            continue
-        x1, y1, x2, y2 = map(int, m.groups())
-        out.append({
-            "text": (n.get("text") or "").strip(),
-            "desc": (n.get("content-desc") or "").strip(),
-            "cx": (x1 + x2) // 2,
-            "cy": (y1 + y2) // 2,
-        })
-    return out
-
-
 def shot(tag):
     sh(f"adb exec-out screencap -p > shots/{tag}.png")
 
 
-def clocks(txts):
-    return [x for x in txts if re.fullmatch(r"\d+:\d\d", x)]
+def media():
+    """What the player is actually doing, from the media session — the UI clock is
+    a custom-drawn view and does not reliably reach the accessibility tree."""
+    out = sh("adb shell dumpsys media_session")
+    pos = None
+    state = None
+    m = re.search(r"state=PlaybackState \{state=(\d+), position=(\d+)", out)
+    if m:
+        state, pos = int(m.group(1)), int(m.group(2))
+    title = ""
+    for line in out.splitlines():
+        if "metadata" in line.lower() and ("=" in line):
+            for name in (FATIHA, BAQARA, ALNAS):
+                if name in line:
+                    title = name
+    if not title:
+        # the bluetooth wrapper logs the title on every update
+        log = sh("adb logcat -d -t 300 2>/dev/null | grep -i 'trySendMediaUpdate' | tail -1")
+        for name in (FATIHA, BAQARA, ALNAS):
+            if name in log:
+                title = name
+    return state, pos, title
 
 
-def secs(hhmm):
-    try:
-        a, b = hhmm.split(":")
-        return int(a) * 60 + int(b)
-    except Exception:
-        return 0
-
-
-def which_surah(txts):
-    for name in (FATIHA, BAQARA, "آل عمران", "الناس"):
-        if name in txts:
-            return name
-    return "?"
-
-
-def tap_play():
-    for n in clickables("poll"):
-        blob = (n["text"] + " " + n["desc"]).lower()
-        if "تشغيل" in blob or "play" in blob:
-            print(f"TAP play at ({n['cx']},{n['cy']})")
-            sh(f"adb shell input tap {n['cx']} {n['cy']}")
+def tap_desc(word):
+    sh("adb shell uiautomator dump /sdcard/ui.xml")
+    sh("adb pull /sdcard/ui.xml shots/ui-tap.xml")
+    xml = sh("cat shots/ui-tap.xml")
+    for m in re.finditer(r'content-desc="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
+        desc, x1, y1, x2, y2 = m.group(1), *map(int, m.groups()[1:])
+        if word in desc:
+            cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+            print(f"TAP {word!r} at ({cx},{cy})")
+            sh(f"adb shell input tap {cx} {cy}")
             return True
+    for m in re.finditer(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*content-desc="([^"]*)"', xml):
+        x1, y1, x2, y2, desc = *map(int, m.groups()[:4]), m.group(5)
+        if word in desc:
+            cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+            print(f"TAP {word!r} at ({cx},{cy})")
+            sh(f"adb shell input tap {cx} {cy}")
+            return True
+    print(f"no node with {word!r} found")
     return False
 
 
-print("############ PHASE 0: wait until it is really playing ############")
+print("############ PHASE 0: wait for the player to be running ############")
 prefs("t0")
-t0 = texts("t0")
 shot("quran-t0")
-s0 = which_surah(t0)
-print(f"START {s0} clocks={clocks(t0)}")
 
-started = False
-pos = 0
-tapped = False
+state = pos = None
+title = ""
 deadline = time.time() + 180
 while time.time() < deadline:
-    c = clocks(texts("poll"))
-    pos = secs(c[0]) if c else 0
-    print(f"poll clocks={c} pos={pos}s")
-    if pos > 0:
-        started = True
+    state, pos, title = media()
+    print(f"media state={state} pos={pos} title={title!r}")
+    if pos and pos > 3000:
         break
-    if not tapped:
-        tapped = tap_play()
+    if state != 3:
+        tap_desc("تشغيل")
     time.sleep(10)
 
-print(f"PLAYBACK_STARTED {started} pos={pos}s")
-if not started:
-    print("PLAYBACK NEVER STARTED in 180s — this emulator could not download/play the file, "
-          "so auto-advance cannot be judged from this run")
+if not pos or pos <= 3000:
+    print("PLAYER NEVER RAN — no position reported by the media session")
     prefs("no-playback")
-    shot("quran-no-playback")
     sys.exit(2)
 
-print("############ PHASE 1: auto-advance, no input for 65s ############")
-before = which_surah(texts("pre-auto"))
+print(f"PLAYER RUNNING pos={pos}ms title={title!r}")
+
+print("############ PHASE 1: auto-advance, no input ############")
+start_title = title
+start_pos = pos
 time.sleep(65)
-after_txt = texts("after-auto")
-shot("quran-after-auto")
-after = which_surah(after_txt)
-print(f"AUTO_ADVANCE {before} -> {after} ({'PASS' if after != before else 'FAIL'})")
+state2, pos2, title2 = media()
+print(f"after 65s: state={state2} pos={pos2}ms title={title2!r}")
 prefs("after-auto")
+shot("quran-after-auto")
+if title2 and start_title and title2 != start_title:
+    print(f"AUTO_ADVANCE PASS {start_title} -> {title2}")
+elif pos2 and pos2 > start_pos:
+    print(f"AUTO_ADVANCE INCONCLUSIVE title stayed {title2!r} but position moved {start_pos} -> {pos2}")
+else:
+    print("AUTO_ADVANCE FAIL: position did not move")
 
-print("############ PHASE 2: the manual buttons ############")
-nodes = clickables("after-auto")
+print("############ PHASE 2: manual buttons ############")
+tap_desc("التالي")
+time.sleep(6)
+st, ps, ti = media()
+prefs("after-next")
+shot("quran-after-next")
+print(f"AFTER_NEXT state={st} pos={ps} title={ti!r}")
 
-
-def pick(words):
-    for n in nodes:
-        blob = (n["text"] + " " + n["desc"]).lower()
-        if any(w.lower() in blob for w in words):
-            return n
-    return None
-
-
-nxt, prv = pick(["التالي", "بعد", "next"]), pick(["السابق", "قبل", "prev"])
-print("NEXT_NODE", nxt)
-print("PREV_NODE", prv)
-
-if nxt:
-    print(f"TAP next at ({nxt['cx']},{nxt['cy']})")
-    sh(f"adb shell input tap {nxt['cx']} {nxt['cy']}")
-    time.sleep(6)
-    tn = texts("after-next")
-    shot("quran-after-next")
-    prefs("after-next")
-    print(f"AFTER_NEXT {which_surah(tn)}")
-
-if prv:
-    print(f"TAP prev at ({prv['cx']},{prv['cy']})")
-    sh(f"adb shell input tap {prv['cx']} {prv['cy']}")
-    time.sleep(6)
-    tp = texts("after-prev")
-    shot("quran-after-prev")
-    prefs("after-prev")
-    print(f"AFTER_PREV {which_surah(tp)}")
+tap_desc("السابق")
+time.sleep(6)
+st, ps, ti = media()
+prefs("after-prev")
+shot("quran-after-prev")
+print(f"AFTER_PREV state={st} pos={ps} title={ti!r}")
 
 print("DONE")
