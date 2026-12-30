@@ -123,4 +123,14 @@ prefs("after-prev")
 shot("quran-after-prev")
 print(f"AFTER_PREV state={st} pos={ps} title={ti!r}")
 
+print("############ PHASE 3: the repair button reaches the server ############")
+if tap_desc("إصلاح"):
+    time.sleep(10)
+    prefs("after-repair")
+    shot("quran-after-repair")
+    st, ps, ti = media()
+    print(f"AFTER_REPAIR state={st} pos={ps} title={ti!r}")
+else:
+    print("no repair button found")
+
 print("DONE")
