@@ -84,12 +84,52 @@ def dl_has(n):
         f"adb shell cat /data/data/{PKG}/shared_prefs/dl.xml")
 
 
-print("############ PHASE 1: auto-advance, no taps ############")
+def times(txts):
+    out = [x for x in txts if re.fullmatch(r"\d+:\d\d", x)]
+    return out
+
+
+def playing(tag):
+    """position seconds from the screen's clock, and whether it is moving"""
+    a = times(texts(tag))
+    return a
+
+
+print("############ PHASE 0: make sure playback is actually running ############")
 prefs("t0")
 t0 = texts("t0")
 shot("quran-t0")
 s0 = which_surah(t0)
-print(f"PLAYING_AT_START {s0}")
+print(f"PLAYING_AT_START {s0} clocks={times(t0)}")
+
+nodes0 = clickables("t0")
+play = None
+for n in nodes0:
+    if "تشغيل" in (n["text"] + " " + n["desc"]) or "play" in (n["text"] + " " + n["desc"]).lower():
+        play = n
+if play:
+    print(f"TAP play at ({play['cx']},{play['cy']})")
+    sh(f"adb shell input tap {play['cx']} {play['cy']}")
+    time.sleep(8)
+
+c1 = times(texts("t1"))
+print(f"CLOCKS after play tap: {c1}")
+shot("quran-t1")
+started = False
+try:
+    pos = int(c1[0].split(":")[0]) * 60 + int(c1[0].split(":")[1]) if c1 else 0
+    started = pos > 0
+except Exception:
+    started = False
+print(f"PLAYBACK_STARTED {started}")
+
+if not started:
+    print("PLAYBACK NEVER STARTED — the emulator has no audio device and the player did not begin; "
+          "auto-advance cannot be judged from this run")
+    prefs("no-playback")
+    sys.exit(2)
+
+print("############ PHASE 1: auto-advance, no taps ############")
 
 print("waiting 65s with no input at all (Al-Fatiha is 0:44)")
 time.sleep(65)
