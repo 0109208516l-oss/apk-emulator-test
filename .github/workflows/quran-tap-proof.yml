@@ -1,0 +1,44 @@
+name: quran-tap-proof
+
+# Proves the Quran player's next/previous surah buttons on a real emulator:
+# installs the build, waits for playback, taps the buttons found in the
+# accessibility tree, and reads the app's own saved state to see whether the
+# surah index actually moved.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "direct URL of the Quran APK to prove"
+        required: true
+        default: "https://iuovmaaoifrxepcoeylk.supabase.co/storage/v1/object/public/apks/quran/Quran-App-8.4.apk"
+
+permissions:
+  contents: write
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: proof
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          APK_URL: ${{ github.event.inputs.apk_url }}
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: |
+            bash ./quran-tap-proof.sh
