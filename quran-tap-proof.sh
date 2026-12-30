@@ -29,7 +29,7 @@ sleep 25
 adb exec-out screencap -p > shots/quran-before.png || true
 
 # From here on python drives adb, so no state has to survive between shell steps.
-python3 /tmp/tap.py
+python3 ./quran-tap.py
 
 echo "===== logcat (player only) ====="
 adb logcat -d -t 600 2>/dev/null | grep -i -E "quran|ExoPlayer|MediaPlayer|surah|سورة" | tail -80
