@@ -49,23 +49,29 @@ def media():
 
 
 def tap_desc(word):
+    """Find a control by its content description OR its visible text — the repair
+    chip carries its label as text, the transport buttons as content descriptions."""
     sh("adb shell uiautomator dump /sdcard/ui.xml")
     sh("adb pull /sdcard/ui.xml shots/ui-tap.xml")
     xml = sh("cat shots/ui-tap.xml")
-    for m in re.finditer(r'content-desc="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
-        desc, x1, y1, x2, y2 = m.group(1), *map(int, m.groups()[1:])
-        if word in desc:
-            cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-            print(f"TAP {word!r} at ({cx},{cy})")
-            sh(f"adb shell input tap {cx} {cy}")
-            return True
-    for m in re.finditer(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*content-desc="([^"]*)"', xml):
-        x1, y1, x2, y2, desc = *map(int, m.groups()[:4]), m.group(5)
-        if word in desc:
-            cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-            print(f"TAP {word!r} at ({cx},{cy})")
-            sh(f"adb shell input tap {cx} {cy}")
-            return True
+    for node in re.finditer(r"<node[^>]*>", xml):
+        tag = node.group(0)
+        label = ""
+        for attr in ("content-desc", "text"):
+            m = re.search(attr + r'="([^"]*)"', tag)
+            if m and m.group(1).strip():
+                label = m.group(1)
+                break
+        if not label or word not in label:
+            continue
+        b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+        if not b:
+            continue
+        x1, y1, x2, y2 = map(int, b.groups())
+        cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+        print(f"TAP {label!r} at ({cx},{cy})")
+        sh(f"adb shell input tap {cx} {cy}")
+        return True
     print(f"no node with {word!r} found")
     return False
 
