@@ -28,7 +28,14 @@ seed() {
     "<float name=\"balance\" value=\"802.65\" />" \
     "<string name=\"savings\">[{\"id\":\"s1\",\"amount\":130.0,\"ts\":1766200000000,\"src\":\"manual\"},{\"id\":\"s2\",\"amount\":672.65,\"ts\":1766788680000,\"src\":\"sunday\"}]</string>" \
     "<string name=\"movements\">[{\"id\":\"m1\",\"title\":\"نقل للمدخرات\",\"amount\":0.0,\"ts\":1766788680000,\"kind\":\"savings\",\"note\":\"672.65\",\"confirmed\":true,\"src\":\"auto\",\"pending\":false}]</string>" \
-    "<string name=\"smsReads\">[{\"ts\":1767052800000,\"summary\":\"دخل 802.65\"}]</string>" \
+    "<string name=\"smsReads\">[{\"ts\":1767052800000,\"body\":\"دخل 802.65\",\"summary\":\"دخل 802.65\"}]</string>" \
+    "<int name=\"parserV\" value=\"2\" />" \
+    "<int name=\"dupFixV\" value=\"2\" />" \
+    "<int name=\"savingsModelV\" value=\"2\" />" \
+    "<int name=\"sweepV\" value=\"2\" />" \
+    "<int name=\"sweepDay\" value=\"7\" />" \
+    "<int name=\"sweepHour\" value=\"23\" />" \
+    "<int name=\"sweepMinute\" value=\"58\" />" \
     "</map>" > /tmp/seed.xml
   adb shell am force-stop $PKG
   adb shell pm clear $PKG >/dev/null 2>&1 || true
