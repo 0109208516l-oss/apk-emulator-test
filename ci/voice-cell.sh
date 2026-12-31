@@ -114,6 +114,12 @@ fi
 adb push "$SRC" "/sdcard/Download/$PICK_NAME" > /dev/null 2>&1 || note "could not push $PICK_NAME"
 echo "payload=$PICK_NAME size=$(stat -c%s "$SRC" 2>/dev/null)" >> "$OUT/device.txt"
 adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Download/$PICK_NAME" > /dev/null 2>&1 || true
+# index it in MediaStore too, which is what the newer pickers read
+adb shell content insert --uri content://media/external/audio/media \
+  --bind _data:s:/sdcard/Download/$PICK_NAME \
+  --bind _display_name:s:$PICK_NAME \
+  --bind mime_type:s:audio/wav > /dev/null 2>&1 || true
+adb shell ls -l /sdcard/Download >> "$OUT/device.txt" 2>&1 || true
 
 # ---------------------------------------------------------------- launch
 LAUNCH=$(adb shell am start -W -n $PKG/.MainActivity 2>&1 | tr -d '\r')
