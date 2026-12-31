@@ -9,6 +9,9 @@ set -u
 
 API="${1:-0}"; CELL="${2:-?}"; DEEP="${3:-false}"; APK_URL="${4:-}"
 OUT=/tmp/cell; mkdir -p "$OUT"
+SELF_DIR=$(cd "$(dirname "$0")" && pwd)
+DRIVER="$SELF_DIR/voice-cell.py"
+cp "$DRIVER" /tmp/voice-cell.py 2>/dev/null || true
 PKG=com.instinct.sawt
 RESULT="$OUT/result.json"
 NOTE=""
@@ -95,18 +98,18 @@ adb shell pm grant $PKG android.permission.READ_EXTERNAL_STORAGE 2>/dev/null || 
 if [ "${CELL##*-}" = "hugefile" ]; then
   PICK_NAME=long.m4a
   if command -v ffmpeg > /dev/null 2>&1; then
-    python3 /tmp/voice-cell.py makewav /tmp/long.wav 240 || note "could not make long wav"
+    python3 "$DRIVER" makewav /tmp/long.wav 240 || note "could not make long wav"
     ffmpeg -loglevel error -y -i /tmp/long.wav -c:a aac -b:a 64k /tmp/long.m4a \
       || note "ffmpeg could not encode the m4a"
   else
     note "ffmpeg missing, falling back to a 240 s wav"
     PICK_NAME=long.wav
-    python3 /tmp/voice-cell.py makewav /tmp/long.wav 240 || note "could not make long wav"
+    python3 "$DRIVER" makewav /tmp/long.wav 240 || note "could not make long wav"
   fi
   [ -f /tmp/long.m4a ] && PICK_NAME=long.m4a && SRC=/tmp/long.m4a || SRC=/tmp/long.wav
 else
   SRC=/tmp/ref.wav
-  python3 /tmp/voice-cell.py makewav /tmp/ref.wav 15 || note "could not make test wav"
+  python3 "$DRIVER" makewav /tmp/ref.wav 15 || note "could not make test wav"
 fi
 adb push "$SRC" "/sdcard/Download/$PICK_NAME" > /dev/null 2>&1 || note "could not push $PICK_NAME"
 echo "payload=$PICK_NAME size=$(stat -c%s "$SRC" 2>/dev/null)" >> "$OUT/device.txt"
@@ -116,7 +119,17 @@ adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file
 LAUNCH=$(adb shell am start -W -n $PKG/.MainActivity 2>&1 | tr -d '\r')
 echo "$LAUNCH" > "$OUT/launch.txt"
 log "$(echo "$LAUNCH" | tr '\n' ' ' | cut -c1-160)"
-sleep 4
+# WebView first paint on a cold emulator can take 10-30 s. Wait until the page
+# actually has text on it instead of screenshotting a black rectangle.
+RENDERED=0
+for i in $(seq 1 30); do
+  sleep 3
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  TXT=$(adb shell cat /sdcard/ui.xml 2>/dev/null | grep -c 'text="[^"]' || true)
+  if [ "${TXT:-0}" -gt 1 ] 2>/dev/null; then RENDERED=$((i*3)); break; fi
+done
+echo "first_paint_after_s=$RENDERED" >> "$OUT/device.txt"
+[ "$RENDERED" = "0" ] && note "no text on screen after 90 s"
 shot 01-launch
 FOCUS=$(adb shell dumpsys window 2>/dev/null | grep -m1 -E 'mCurrentFocus|mFocusedApp' | tr -d '\r')
 echo "focus: $FOCUS" >> "$OUT/device.txt"
@@ -128,14 +141,16 @@ echo "$LAUNCH" | grep -qi "Error\|Exception" && note "launch error"
 
 # ---------------------------------------------------------------- deep flow
 if [ "$DEEP" = "true" ]; then
-  python3 /tmp/voice-cell.py drive "$OUT" "$SDK" "$PICK_NAME" || note "flow driver returned non-zero"
+  python3 "$DRIVER" drive "$OUT" "$SDK" "$PICK_NAME" || note "flow driver returned non-zero"
   shot 09-final
 fi
 
 # ---------------------------------------------------------------- crash scan
 sleep 2
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null || true
-CRASH=$(grep -cE "FATAL EXCEPTION|ANR in $PKG|Process: $PKG.*has died|OutOfMemoryError" "$OUT/logcat.txt" 2>/dev/null || echo 0)
+CRASH=$(grep -cE "FATAL EXCEPTION|ANR in $PKG|Process: $PKG.*has died|OutOfMemoryError" "$OUT/logcat.txt" 2>/dev/null || true)
+CRASH=${CRASH:-0}
+CRASH=$(echo "$CRASH" | head -1)
 echo "crash_lines=$CRASH" >> "$OUT/device.txt"
 [ "$CRASH" != "0" ] && note "crash/OOM in logcat ($CRASH lines)"
 adb shell dumpsys meminfo $PKG > "$OUT/meminfo.txt" 2>/dev/null || true
