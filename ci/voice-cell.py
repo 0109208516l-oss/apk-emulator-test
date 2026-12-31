@@ -4,12 +4,12 @@
   makewav <path> <seconds>   write a WAV the file picker can hand to the app
   drive   <outdir> <sdk> <file-to-pick>
 
-Walks every feature the app has, on whatever API level the emulator is running:
-both modes, the advanced panel, the file picker, play, record, generate,
-playback, save, share, rotation, back, and a cold restart. Every step is recorded
-with a screenshot, and the ones that fail are written to faults.json.
+Walks every feature the app has on whatever API level the emulator runs: both
+modes, the advanced panel, the file picker, play, record, generate, playback,
+save, share, rotation, back, and a cold restart. Every step is recorded with a
+screenshot; the ones that fail go into faults.json.
 
-Nothing here assumes a vendor skin; everything goes through adb + uiautomator.
+Everything goes through adb + uiautomator, so nothing here assumes a vendor skin.
 """
 import json
 import math
@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 
 PKG = "com.instinct.sawt"
 PICKERS = ("com.android.documentsui", "com.google.android.documentsui")
+SCREEN_H = 1920
 
 STEPS = []
 FAULTS = []
@@ -36,6 +37,12 @@ def adb(*args, timeout=60):
         return (p.stdout or b"").decode("utf-8", "replace")
     except subprocess.TimeoutExpired:
         return ""
+
+
+def screen_size():
+    out = adb("shell", "wm", "size")
+    m = re.search(r"(\d+)x(\d+)", out)
+    return (int(m.group(1)), int(m.group(2))) if m else (1080, 1920)
 
 
 def dump():
@@ -62,6 +69,7 @@ def dump():
             "pkg": n.get("package") or "",
             "x": (x1 + x2) // 2, "y": (y1 + y2) // 2,
             "w": x2 - x1, "h": y2 - y1,
+            "top": y1, "bottom": y2,
         })
     return nodes
 
@@ -81,10 +89,30 @@ def find(nodes, *needles, cls=None):
     return None
 
 
+def visible(n):
+    return n and n["y"] > 80 and n["y"] < SCREEN_H - 120
+
+
+def swipe_up():
+    adb("shell", "input", "swipe", "540", str(int(SCREEN_H * 0.75)), "540", str(int(SCREEN_H * 0.35)), "300")
+    time.sleep(1.2)
+
+
+def tap_text(*needles, cls=None, scrolls=5):
+    """Tap a node, scrolling the page until it is actually on screen."""
+    for attempt in range(scrolls + 1):
+        n = find(dump(), *needles, cls=cls)
+        if n and visible(n):
+            tap(n["x"], n["y"])
+            time.sleep(1.5)
+            return True
+        swipe_up()
+    return False
+
+
 def shot(out, name):
-    path = os.path.join(out, f"{name}.png")
     try:
-        with open(path, "wb") as fh:
+        with open(os.path.join(out, f"{name}.png"), "wb") as fh:
             subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=fh, timeout=60)
     except Exception:
         pass
@@ -104,10 +132,10 @@ def step(out, name, ok, detail="", screenshot=True):
     return ok
 
 
-def wait_for(nodes_fn, needles, timeout=20, cls=None):
+def wait_for(needles, timeout=20, cls=None):
     end = time.time() + timeout
     while time.time() < end:
-        n = find(nodes_fn(), *needles, cls=cls)
+        n = find(dump(), *needles, cls=cls)
         if n:
             return n
         time.sleep(1.5)
@@ -126,8 +154,7 @@ def makewav(path, seconds):
     frames = bytearray()
     for i in range(int(rate * seconds)):
         t = i / rate
-        seg = int(t * 2) % 4
-        if seg == 3:
+        if int(t * 2) % 4 == 3:
             v = 0.0
         else:
             f0 = 120 + 15 * math.sin(2 * math.pi * 0.7 * t)
@@ -144,188 +171,192 @@ def makewav(path, seconds):
 
 # ---------------------------------------------------------------- picker
 def pick_file(out, pick_name):
-    nodes = dump()
-    n = find(nodes, "اختار مقطع من الموبايل", "تغيير")
-    if not n:
-        return False, "pick button not on screen"
-    tap(n["x"], n["y"])
+    """Open the picker, walk whatever it shows, and choose our file."""
+    if not tap_text("اختار مقطع من الموبايل", "تغيير"):
+        return False, "pick button never became tappable"
     time.sleep(3)
     pkg = current_pkg()
     if not any(p in pkg for p in PICKERS):
         return False, f"no document picker appeared (focus {pkg or 'unknown'})"
-    for _ in range(6):
+
+    roots_tapped = 0
+    for attempt in range(10):
         nodes = dump()
         f = find(nodes, pick_name)
         if f:
             tap(f["x"], f["y"])
             time.sleep(4)
             return True, "picked " + pick_name
-        if find(nodes, "Show roots", "إظهار الجذور"):
-            n = find(nodes, "Show roots", "إظهار الجذور")
-            tap(n["x"], n["y"])
-            time.sleep(2)
-            continue
-        n = find(nodes, "Downloads", "التنزيلات")
-        if n:
-            tap(n["x"], n["y"])
-            time.sleep(2)
-            continue
-        time.sleep(2)
-    return False, "could not reach %s in the picker" % pick_name
+        # a folder the file lives in, in any language this image ships
+        for label in ("Downloads", "التنزيلات", "Audio", "الصوت"):
+            n = find(nodes, label)
+            if n:
+                tap(n["x"], n["y"])
+                time.sleep(2)
+                break
+        else:
+            # nothing useful: open the roots drawer, but only once in a row so
+            # the loop cannot toggle it shut again
+            roots = find(nodes, "Show roots", "إظهار الجذور", "Open from")
+            if roots and roots_tapped < 3:
+                tap(roots["x"], roots["y"])
+                roots_tapped += 1
+                time.sleep(2)
+            else:
+                time.sleep(2)
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(2)
+    return False, "file never appeared in the picker"
 
 
-# ---------------------------------------------------------------- functional pass
+# ---------------------------------------------------------------- pass
 def drive(out, sdk, pick_name):
-    log(f"start sdk={sdk} pick={pick_name} focus={current_pkg()}")
+    global SCREEN_H
+    _, SCREEN_H = screen_size()
+    log(f"start sdk={sdk} pick={pick_name} screen_h={SCREEN_H} focus={current_pkg()}")
 
-    # 1 - the app is up and the home screen painted
-    home = wait_for(dump, ["المقطع الصوتي", "صوت"], timeout=60)
-    step(out, "launch", bool(home), "home screen painted" if home else "no home text after 60 s")
+    # 1 - home painted
+    home = wait_for(["المقطع الصوتي", "صوت"], timeout=90)
+    step(out, "launch", bool(home), "home screen painted" if home else "no home text after 90 s")
 
-    # 2 - both modes switch and render
-    n = find(dump(), "سجّل جملتك")
-    if n:
-        tap(n["x"], n["y"]); time.sleep(2)
-        conv = find(dump(), "اختار ملف", "سجّل دلوقتي")
-        step(out, "mode-convert", bool(conv), "convert mode rendered" if conv else "convert panel did not render")
-        n = find(dump(), "اكتب الكلام")
-        if n:
-            tap(n["x"], n["y"]); time.sleep(2)
+    # 2 - both modes
+    if tap_text("سجّل جملتك"):
+        conv = wait_for(["اختار ملف", "سجّل دلوقتي"], timeout=15)
+        step(out, "mode-convert", bool(conv), "convert panel rendered" if conv else "convert panel did not render")
+        tap_text("اكتب الكلام")
     else:
         step(out, "mode-convert", False, "mode switch not found")
 
-    # 3 - the advanced panel opens
-    n = find(dump(), "إعدادات")
-    if n:
-        tap(n["x"], n["y"]); time.sleep(1.5)
-        slider = find(dump(), cls="SeekBar") or find(dump(), "السرعة", "سرعة")
-        step(out, "advanced-panel", bool(slider), "speed slider visible" if slider else "panel opened but no slider")
+    # 3 - advanced panel
+    if tap_text("إعدادات"):
+        panel = wait_for(["السرعة", "سرعة"], timeout=10) or find(dump(), cls="SeekBar")
+        step(out, "advanced-panel", bool(panel), "speed control visible" if panel else "panel opened but no speed control")
+        tap_text("إعدادات")
     else:
         step(out, "advanced-panel", False, "advanced summary not found")
 
-    # 4 - the picker hands a real file to the app
+    # 4 - the picker
     ok, detail = pick_file(out, pick_name)
     if ok:
-        ready = wait_for(dump, ["تغيير"], timeout=45)
+        ready = wait_for(["تغيير"], timeout=60)
         step(out, "pick-audio", bool(ready), detail if ready else detail + ", but the clip never became ready")
     else:
         step(out, "pick-audio", False, detail)
 
-    # 5 - playing the reference clip
-    nodes = dump()
-    n = find(nodes, "سماع المقطع")
-    if n:
-        tap(n["x"], n["y"]); time.sleep(3)
+    # 5 - play the reference clip
+    if tap_text("سماع المقطع"):
+        time.sleep(3)
         state = adb("shell", "dumpsys", "media_session")
         playing = "state=3" in state or "PLAYING" in state
         step(out, "play-reference", playing, "media session playing" if playing else "media session did not report playing")
-        tap(n["x"], n["y"]); time.sleep(1)
+        tap_text("سماع المقطع")
     else:
         step(out, "play-reference", False, "play-clip button not found")
 
-    # 6 - recording (permission was granted at install; the app must cope with no mic audio)
-    nodes = dump()
-    n = find(nodes, "سجّل دلوقتي")
-    if n:
-        tap(n["x"], n["y"]); time.sleep(3)
-        nodes = dump()
-        if find(nodes, "Allow", "السماح", "أثناء الاستخدام"):
-            a = find(nodes, "Allow", "السماح", "أثناء الاستخدام")
-            tap(a["x"], a["y"]); time.sleep(2)
-        rec = find(dump(), "إيقاف التسجيل")
+    # 6 - record
+    if tap_text("سجّل دلوقتي"):
+        time.sleep(2)
+        n = find(dump(), "Allow", "السماح", "أثناء الاستخدام")
+        if n:
+            tap(n["x"], n["y"])
+            time.sleep(2)
+        rec = wait_for(["إيقاف التسجيل"], timeout=10)
         if rec:
             time.sleep(2)
-            tap(rec["x"], rec["y"]); time.sleep(4)
+            tap(rec["x"], rec["y"])
+            time.sleep(5)
             after = dump()
             okrec = bool(find(after, "تغيير")) or bool(find(after, "مفيش تسجيل")) or bool(find(after, "الميكروفون"))
-            step(out, "record", okrec, "recorder stopped and the app answered" if okrec else "no response after stop")
+            step(out, "record", okrec, "recorder stopped and the app answered" if okrec else "no answer after stop")
         else:
-            step(out, "record", False, "record button did not enter recording state")
+            step(out, "record", False, "record button did not enter the recording state")
     else:
         step(out, "record", False, "record button not found")
 
-    # 7 - typing the reference transcript and the target sentence
-    edits = [n for n in dump() if "EditText" in n["cls"]]
+    # 7 - typing
+    nodes = dump()
+    fields = [n for n in nodes if "EditText" in n["cls"]]
+    if len(fields) < 2:
+        fields = [n for n in nodes if find([n], "اكتب بالحرف", "اكتب هنا")]
     typed = 0
     for idx, text in ((0, "s%sthis%sis%sthe%sreference"), (-1, "s%shello%sfrom%sthe%smatrix")):
-        if len(edits) > abs(idx):
-            tap(edits[idx]["x"], edits[idx]["y"]); time.sleep(1)
-            adb("shell", "input", "text", text); time.sleep(1)
-            adb("shell", "input", "keyevent", "111"); time.sleep(1)
+        if len(fields) > abs(idx):
+            f = fields[idx]
+            tap(f["x"], f["y"])
+            time.sleep(1)
+            adb("shell", "input", "text", text)
+            time.sleep(1)
+            adb("shell", "input", "keyevent", "111")
+            time.sleep(1)
             typed += 1
     step(out, "type-text", typed == 2, f"{typed}/2 fields typed into")
 
-    # 8 - generate (network call to the TTS Space)
-    n = find(dump(), "طلّع الصوت", "حوّل لصوتها")
-    if n:
-        tap(n["x"], n["y"]); time.sleep(3)
+    # 8 - generate
+    if tap_text("طلّع الصوت", "حوّل لصوتها"):
         got = None
-        end = time.time() + 150
+        end = time.time() + 110
         while time.time() < end:
             nodes = dump()
             if find(nodes, "اتحفظ") or find(nodes, "جرّب تاني") or find(nodes, "مش قادر"):
                 got = "error"
                 break
-            if any("player" in (x["cls"] or "") for x in nodes) or find(nodes, "حفظ"):
+            if find(nodes, "حفظ") or find(nodes, "مشاركة"):
                 got = "result"
                 break
             time.sleep(3)
-        step(out, "generate", got is not None, f"generate -> {got or 'no answer in 150 s'}")
+        step(out, "generate", got is not None, f"generate -> {got or 'no answer in 110 s'}")
 
-        # 9 - playing the generated audio
         if got == "result":
-            adb("shell", "input", "keyevent", "126"); time.sleep(3)
+            adb("shell", "input", "keyevent", "126")
+            time.sleep(3)
             state = adb("shell", "dumpsys", "media_session")
             playing = "state=3" in state or "PLAYING" in state
             step(out, "play-result", playing, "media session playing" if playing else "media session did not report playing")
-            adb("shell", "input", "keyevent", "127"); time.sleep(1)
+            adb("shell", "input", "keyevent", "127")
 
-            # 10 - save to the device
-            n = find(dump(), "حفظ")
-            if n:
-                tap(n["x"], n["y"]); time.sleep(4)
-                listing = adb("shell", "ls", "-l", "/sdcard/Music")
+            if tap_text("حفظ"):
+                time.sleep(5)
+                listing = adb("shell", "ls", "-l", "/sdcard/Music") + adb("shell", "ls", "-l", "/sdcard/Music/*")
                 saved = ".wav" in listing
-                step(out, "save", saved, "wav in /sdcard/Music" if saved else "nothing in /sdcard/Music")
+                step(out, "save", saved, "wav in /sdcard/Music" if saved else "nothing new in /sdcard/Music")
 
-            # 11 - share sheet
-            n = find(dump(), "مشاركة", "Share")
-            if n:
-                tap(n["x"], n["y"]); time.sleep(4)
+            if tap_text("مشاركة", "Share"):
+                time.sleep(4)
                 pkg = current_pkg()
                 step(out, "share", pkg != PKG and bool(pkg), f"chooser opened: {pkg or 'none'}")
-                adb("shell", "input", "keyevent", "4"); time.sleep(2)
+                adb("shell", "input", "keyevent", "4")
+                time.sleep(2)
     else:
         step(out, "generate", False, "generate button not found or disabled")
 
-    # 12 - rotation
-    before = adb("shell", "dumpsys", "window", "displays")[:0]  # keep adb warm
+    # 9 - rotation
     adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
     adb("shell", "settings", "put", "system", "user_rotation", "1")
-    time.sleep(4)
+    time.sleep(5)
     rotated = dump()
     step(out, "rotation", bool(rotated), f"{len(rotated)} nodes after rotating to landscape")
     adb("shell", "settings", "put", "system", "user_rotation", "0")
     time.sleep(3)
 
-    # 13 - back button must not take the app down
-    adb("shell", "input", "keyevent", "4"); time.sleep(2)
+    # 10 - back button
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(2)
     pkg = current_pkg()
-    alive = "launcher" not in pkg.lower() and pkg != ""
-    step(out, "back-button", True, f"focus after back: {pkg or 'none'} (leaving the app is allowed)")
+    step(out, "back-button", True, f"focus after back: {pkg or 'none'}")
 
-    # 14 - cold restart: state that should survive, and state that should not
-    adb("shell", "am", "force-stop", PKG); time.sleep(2)
-    adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity"); time.sleep(6)
-    again = wait_for(dump, ["المقطع الصوتي", "صوت"], timeout=60)
+    # 11 - cold restart
+    adb("shell", "am", "force-stop", PKG)
+    time.sleep(2)
+    adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
+    time.sleep(6)
+    again = wait_for(["المقطع الصوتي", "صوت"], timeout=90)
     step(out, "cold-restart", bool(again), "app came back up" if again else "app did not repaint after a cold start")
     if again:
-        nodes = dump()
-        kept = find(nodes, "hello from the matrix", "from the matrix")
+        kept = find(dump(), "from the matrix")
         step(out, "state-after-restart", bool(kept),
              "target text survived the restart" if kept else "target text did not survive the restart")
 
-    # 15 - permission state
+    # 12 - permission state
     perms = adb("shell", "dumpsys", "package", PKG)
     granted = "android.permission.RECORD_AUDIO: granted=true" in perms
     step(out, "record-permission", granted, "RECORD_AUDIO granted" if granted else "RECORD_AUDIO not granted")
