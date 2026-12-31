@@ -35,8 +35,10 @@ for n in t.iter('node'):
 print('')
 PY
 TAP=$(cat /tmp/tap.txt); echo "image tap: ${TAP:-none}"
-if [ -n "$TAP" ]; then adb shell input tap $TAP; fi
-sleep 30; adb exec-out screencap -p > "$OUT/shot-3-result.png"
+if [ -z "$TAP" ]; then TAP="178 1550"; echo "no text node for the thumbnail; tapping the first tile at $TAP"; fi
+adb shell input tap $TAP
+sleep 3; adb exec-out screencap -p > "$OUT/shot-2b-after-pick.png"
+sleep 40; adb exec-out screencap -p > "$OUT/shot-3-result.png"
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui-result.xml" >/dev/null 2>&1
 sleep 3; adb exec-out screencap -p > "$OUT/shot-9-final.png"
 adb logcat -d > "$OUT/logcat-full.txt" 2>/dev/null
