@@ -1,0 +1,62 @@
+name: sawt-regress
+
+# Regression pass for com.instinct.sawt 1.4: the existing pick-clip -> transcript
+# -> generate -> play -> save -> share flow, driven exactly as before, to prove
+# the new read-any-text section did not break it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: APK to install
+        default: https://raw.githubusercontent.com/0109208516l-oss/apk-emulator-test/main/apks/sawt-1.4.apk
+        required: true
+      deep:
+        description: Drive the full flow
+        default: "true"
+        required: true
+
+jobs:
+  cell:
+    name: regress-api${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 28 }
+          - { api: 34 }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install and drive
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.api >= 32 && 'google_apis' || 'default' }}
+          arch: x86_64
+          profile: pixel_2
+          ram-size: 2048M
+          heap-size: 256M
+          cores: 2
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            bash ci/voice-cell.sh "${{ matrix.api }}" "mid-1080x1920-2gb" "${{ inputs.deep }}" "${{ inputs.apk_url }}"
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regress-api${{ matrix.api }}
+          path: /tmp/cell
+          if-no-files-found: warn
+          retention-days: 14
