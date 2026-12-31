@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# حساب أرقام: launch, tap «اختار صورة» by coordinates (WebView content is not in
-# the uiautomator tree), pick the pushed receipt image in the system picker, wait
-# for the OCR, then capture the totals screen.
+# حساب أرقام: launch, open the picker, wait for the pushed receipt tile to appear,
+# tap it, wait for the OCR, then capture the totals screen.
 set -uo pipefail
 APK="$1"; LABEL="$2"; OUT="/tmp/diag/$LABEL"; mkdir -p "$OUT"
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
@@ -22,21 +21,18 @@ sleep 6; adb exec-out screencap -p > "$OUT/shot-1-launch.png"
 adb shell input tap 540 540
 sleep 5; adb exec-out screencap -p > "$OUT/shot-2-picker.png"
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui-picker.xml" >/dev/null 2>&1
-python3 - "$OUT/ui-picker.xml" > /tmp/tap.txt <<'PY'
-import sys, re, xml.etree.ElementTree as ET
-try: t=ET.parse(sys.argv[1])
-except Exception: print(''); raise SystemExit
-for n in t.iter('node'):
-    tx=(n.get('text') or '')+' '+(n.get('content-desc') or '')
-    if 'receipt' in tx.lower():
-        m=re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n.get('bounds') or '')
-        if m:
-            x1,y1,x2,y2=map(int,m.groups()); print('%d %d'%((x1+x2)//2,(y1+y2)//2)); raise SystemExit
-print('')
-PY
-TAP=$(cat /tmp/tap.txt); echo "image tap: ${TAP:-none}"
-if [ -z "$TAP" ]; then TAP="178 1550"; echo "no text node for the thumbnail; tapping the first tile at $TAP"; fi
-adb shell input tap $TAP
+
+TAP=""
+for i in $(seq 1 12); do
+  adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1
+  adb pull /sdcard/ui2.xml /tmp/ui2.xml >/dev/null 2>&1
+  TAP=$(python3 ci/pick.py /tmp/ui2.xml)
+  if [ -n "$TAP" ]; then break; fi
+  echo "waiting for the photo tile ($i)"
+  sleep 3
+done
+echo "image tap: ${TAP:-none}"
+if [ -n "$TAP" ]; then adb shell input tap $TAP; fi
 sleep 3; adb exec-out screencap -p > "$OUT/shot-2b-after-pick.png"
 sleep 40; adb exec-out screencap -p > "$OUT/shot-3-result.png"
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui-result.xml" >/dev/null 2>&1
