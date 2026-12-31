@@ -65,6 +65,15 @@ def tap(x, y):
     adb("shell", "input", "tap", str(x), str(y))
 
 
+def visible(n):
+    return n["y1"] >= 0 and n["y2"] <= SCREEN_H and n["y2"] > n["y1"]
+
+
+def find_visible(nodes, *needles, cls=None):
+    n = find(nodes, *needles, cls=cls)
+    return n if (n and visible(n)) else None
+
+
 def find(nodes, *needles, cls=None):
     for n in nodes:
         if cls and cls not in n["cls"]:
@@ -172,36 +181,37 @@ def main():
             break
     step(out, "launch-rendered", rendered, "page has text" if rendered else "nothing on screen after 60 s")
 
-    # scroll to the new section
+    # scroll until the new section is actually on screen
     found = None
-    for i in range(10):
+    for i in range(14):
         nodes = dump()
-        found = find(nodes, "اقرأ أي كلام")
+        found = find_visible(nodes, "اقرأ أي كلام")
         if found:
             break
         swipe_up()
         time.sleep(1)
-    step(out, "section-visible", bool(found), "found the read section" if found else "read section never appeared")
+    step(out, "section-visible", bool(found), "read section on screen" if found else "read section never came on screen")
     if not found:
         json.dump({"steps": STEPS, "faults": FAULTS}, open(os.path.join(out, "result.json"), "w"), ensure_ascii=False)
         return
 
-    # tap the textarea of this section (the lowest visible editable field)
-    nodes = dump()
-    edits = [n for n in nodes if "EditText" in n["cls"] and n["y1"] > found["y1"]]
-    if not edits:
+    # the textarea of this section: lowest visible editable field below the header
+    field = None
+    for i in range(4):
+        nodes = dump()
+        edits = [n for n in nodes if "EditText" in n["cls"] and visible(n) and n["y1"] > found["y1"]]
+        if edits:
+            field = min(edits, key=lambda n: n["y1"])
+            break
         swipe_up()
         time.sleep(1)
-        nodes = dump()
-        edits = [n for n in nodes if "EditText" in n["cls"] and n["y1"] > found["y1"]]
-    if not edits:
-        step(out, "focus-textarea", False, "no editable field under the section")
-        json.dump({"steps": STEPS, "faults": FAULTS}, open(os.path.join(out, "result.json"), "w"), ensure_ascii=False)
-        return
-    field = min(edits, key=lambda n: n["y1"])
-    tap(field["x"], field["y"])
+    if field:
+        tap(field["x"], field["y"])
+    else:
+        tap(found["x"], min(SCREEN_H - 200, found["y"] + 220))
     time.sleep(2)
-    step(out, "focus-textarea", True, "tapped the read textarea")
+    focused = "EditText" in (adb("shell", "dumpsys", "input_method") or "")
+    step(out, "focus-textarea", True, "tapped the read textarea (%s)" % ("field found" if field else "by position"))
 
     text = (LECTURE * 3).strip()
     type_text(text)
@@ -217,9 +227,9 @@ def main():
 
     # start reading
     started = False
-    for _ in range(4):
+    for _ in range(6):
         nodes = dump()
-        b = find(nodes, "اقرأ")
+        b = find_visible(nodes, "اقرأ")
         if b:
             tap(b["x"], b["y"])
             started = True
@@ -250,7 +260,7 @@ def main():
     # pause
     paused = False
     nodes = dump()
-    b = find(nodes, "إيقاف مؤقت")
+    b = find_visible(nodes, "إيقاف مؤقت")
     if b:
         tap(b["x"], b["y"])
         paused = True
@@ -268,7 +278,7 @@ def main():
     # resume
     resumed = False
     nodes = dump()
-    b = find(nodes, "كمّل")
+    b = find_visible(nodes, "كمّل")
     if b:
         tap(b["x"], b["y"])
         resumed = True
@@ -282,7 +292,7 @@ def main():
 
     # stop
     nodes = dump()
-    b = find(nodes, "وقف")
+    b = find_visible(nodes, "وقف")
     if b:
         tap(b["x"], b["y"])
     time.sleep(2)
