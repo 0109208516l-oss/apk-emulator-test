@@ -68,8 +68,16 @@ adb shell pm grant $PKG android.permission.RECORD_AUDIO >/dev/null 2>&1 || true
 
 bash "$SELF_DIR/tts-cell-drive.sh" "$OUT" 2>/dev/null || true
 python3 "$SELF_DIR/tts-cell.py" "$OUT"
+DRC=$?
+if [ "$DRC" != "0" ]; then
+  echo "[tts $API] driver exited $DRC"
+  rm -f "$OUT/result.json"
+fi
 shot 99-final
 
+if [ ! -f "$OUT/result.json" ]; then
+  VERDICT=fail; NOTE="the test driver crashed (see the job log)"; finish
+fi
 FAULTS=$(python3 -c "import json;d=json.load(open('$OUT/result.json'));print(len(d.get('faults',[])))" 2>/dev/null || echo 0)
 NAMES=$(python3 -c "import json;d=json.load(open('$OUT/result.json'));print(','.join(f['step'] for f in d.get('faults',[])))" 2>/dev/null || echo "")
 if [ "${FAULTS:-0}" = "0" ]; then VERDICT=pass; NOTE="all tts steps ok"; else VERDICT=check; NOTE="faults($FAULTS): $NAMES"; fi
