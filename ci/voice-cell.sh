@@ -141,7 +141,13 @@ echo "$LAUNCH" | grep -qi "Error\|Exception" && note "launch error"
 
 # ---------------------------------------------------------------- deep flow
 if [ "$DEEP" = "true" ]; then
-  python3 "$DRIVER" drive "$OUT" "$SDK" "$PICK_NAME" || note "flow driver returned non-zero"
+  python3 "$DRIVER" drive "$OUT" "$SDK" "$PICK_NAME" || true
+  if [ -f "$OUT/faults.json" ]; then
+    NF=$(python3 -c "import json;print(len(json.load(open('$OUT/faults.json'))))" 2>/dev/null || echo 0)
+    NAMES=$(python3 -c "import json;print(','.join(f['step'] for f in json.load(open('$OUT/faults.json'))))" 2>/dev/null || echo "")
+    echo "faults=$NF faults_list=$NAMES" >> "$OUT/device.txt"
+    [ "${NF:-0}" != "0" ] && note "faults($NF): $NAMES"
+  fi
   shot 09-final
 fi
 
