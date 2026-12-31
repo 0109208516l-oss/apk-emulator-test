@@ -226,10 +226,51 @@ def ensure_top():
     return False
 
 
+
+def find_scrolling(needle, cls=None, max_swipes=8, top=True):
+    """Find a node, scrolling the page from the top until it shows up."""
+    if top:
+        scroll_top()
+    for _ in range(max_swipes + 1):
+        n = find(dump(), needle, cls=cls)
+        if n and visible(n):
+            return n
+        swipe_up()
+    return None
+
+
+def tap_scrolling(needle, cls=None, max_swipes=8, top=True):
+    n = find_scrolling(needle, cls=cls, max_swipes=max_swipes, top=top)
+    if not n:
+        return False
+    tap(n["x"], n["y"])
+    time.sleep(1.5)
+    return True
+
+
+def is_text_mode():
+    return bool(find(dump(), "الكلام اللي عايز تقوله"))
+
+
+def is_convert_mode():
+    return bool(find(dump(), "النتيجة"))
+
+
+def ensure_text_mode():
+    if is_text_mode():
+        return True
+    for _ in range(3):
+        if tap_scrolling("اكتب الكلام", cls="Button", top=True) or tap_scrolling("اكتب الكلام"):
+            time.sleep(2)
+            if is_text_mode():
+                return True
+    return False
+
+
 # ---------------------------------------------------------------- picker
 def pick_file(out, pick_name):
     """Open the picker, walk whatever it shows, and choose our file."""
-    if not tap_text("اختار مقطع من الموبايل", "تغيير"):
+    if not (tap_scrolling("اختار مقطع من الموبايل") or tap_scrolling("تغيير")):
         return False, "pick button never became tappable"
     time.sleep(3)
     pkg = current_pkg()
@@ -281,30 +322,29 @@ def drive(out, sdk, pick_name):
     home = wait_for(["المقطع الصوتي", "صوت"], timeout=90)
     step(out, "launch", bool(home), "home screen painted" if home else "no home text after 90 s")
     focus_app()
-    ensure_text_mode()
+    scroll_top()
 
     # 2 - both modes
-    if tap_text("سجّل جملتك"):
-        conv = wait_for(["اختار ملف", "سجّل دلوقتي"], timeout=20)
+    if tap_scrolling("سجّل جملتك", cls="Button") or tap_scrolling("سجّل جملتك"):
+        conv = wait_for(["النتيجة", "اختار ملف"], timeout=20)
         step(out, "mode-convert", bool(conv), "convert panel rendered" if conv else "convert panel did not render")
-        back = ensure_text_mode()
-        if not back:
+        ok_back = ensure_text_mode()
+        if not ok_back:
             step(out, "mode-back-to-text", False, "could not get back to the text panel")
     else:
         step(out, "mode-convert", False, "mode switch not found")
 
     # 3 - advanced panel
     ok_adv = False
-    for _ in range(3):
-        if tap_text("إعدادات"):
-            panel = wait_for(["السرعة", "سرعة"], timeout=12) or find(dump(), cls="SeekBar")
-            if panel:
-                ok_adv = True
-                step(out, "advanced-panel", True, "speed control visible")
-                tap_text("إعدادات")
-                break
-        time.sleep(2)
-    if not ok_adv:
+    if tap_scrolling("إعدادات"):
+        panel = wait_for(["السرعة", "سرعة"], timeout=12) or find(dump(), cls="SeekBar")
+        if panel:
+            ok_adv = True
+            step(out, "advanced-panel", True, "speed control visible")
+            tap_scrolling("إعدادات")
+        else:
+            step(out, "advanced-panel", False, "panel opened but no speed control")
+    else:
         step(out, "advanced-panel", False, "advanced summary never opened")
 
     # 4 - the picker (the button sits at the top of the page)
@@ -337,18 +377,18 @@ def drive(out, sdk, pick_name):
     # 5 - play the reference clip
     focus_app()
     ensure_text_mode()
-    if tap_text("سماع المقطع"):
+    if tap_scrolling("سماع المقطع"):
         time.sleep(3)
         state = adb("shell", "dumpsys", "media_session")
         playing = "state=3" in state or "PLAYING" in state
         step(out, "play-reference", playing, "media session playing" if playing else "media session did not report playing")
-        tap_text("سماع المقطع")
+        tap_scrolling("سماع المقطع")
     else:
         step(out, "play-reference", False, "play-clip button not found")
 
     # 6 - record
     focus_app()
-    if tap_text("سجّل دلوقتي"):
+    if tap_scrolling("سجّل دلوقتي", cls="Button") or tap_scrolling("سجّل دلوقتي"):
         time.sleep(2)
         n = find(dump(), "Allow", "السماح", "أثناء الاستخدام")
         if n:
@@ -371,23 +411,25 @@ def drive(out, sdk, pick_name):
     focus_app()
     ensure_text_mode()
     typed = 0
-    for placeholder, text in (("اكتب بالحرف", "s%sthis%sis%sthe%sreference"),
-                              ("اكتب هنا", "s%shello%sfrom%sthe%smatrix")):
-        scroll_top()
-        ok_field = tap_text(placeholder, cls="EditText") or tap_text(placeholder)
-        if not ok_field:
-            edits = [n for n in dump() if "EditText" in n["cls"]]
-            want = 0 if placeholder == "اكتب بالحرف" else 1
-            if len(edits) > want:
-                tap(edits[want]["x"], edits[want]["y"])
-                time.sleep(1)
-                ok_field = True
-        if ok_field:
-            adb("shell", "input", "text", text)
-            time.sleep(1)
-            adb("shell", "input", "keyevent", "111")
-            time.sleep(1)
-            typed += 1
+    # card 2 (the transcript) sits just under the top of the page
+    scroll_top()
+    nodes = dump()
+    edits = [n for n in nodes if "EditText" in n["cls"]]
+    if edits:
+        tap(edits[0]["x"], edits[0]["y"]); time.sleep(1)
+        adb("shell", "input", "text", "s%sthis%sis%sthe%sreference"); time.sleep(1)
+        adb("shell", "input", "keyevent", "111"); time.sleep(1)
+        typed += 1
+    # card 3 (what he wants said) is further down
+    for _ in range(4):
+        swipe_up()
+    nodes = dump()
+    edits = [n for n in nodes if "EditText" in n["cls"]]
+    if edits:
+        tap(edits[-1]["x"], edits[-1]["y"]); time.sleep(1)
+        adb("shell", "input", "text", "s%shello%sfrom%sthe%smatrix"); time.sleep(1)
+        adb("shell", "input", "keyevent", "111"); time.sleep(1)
+        typed += 1
     step(out, "type-text", typed == 2, f"{typed}/2 fields typed into")
 
     # 8 - generate
@@ -396,7 +438,7 @@ def drive(out, sdk, pick_name):
     why = find(nodes, "لسه محتاج", "محتاج المقطع")
     if why:
         log("generate blocked by the app: " + (why["text"] or why["desc"]))
-    if tap_text("طلّع الصوت", "حوّل لصوتها"):
+    if tap_scrolling("طلّع الصوت") or tap_scrolling("حوّل لصوتها"):
         got = None
         end = time.time() + 110
         while time.time() < end:
@@ -418,13 +460,13 @@ def drive(out, sdk, pick_name):
             step(out, "play-result", playing, "media session playing" if playing else "media session did not report playing")
             adb("shell", "input", "keyevent", "127")
 
-            if tap_text("حفظ"):
+            if tap_scrolling("حفظ"):
                 time.sleep(5)
                 listing = adb("shell", "ls", "-l", "/sdcard/Music") + adb("shell", "ls", "-l", "/sdcard/Music/*")
                 saved = ".wav" in listing
                 step(out, "save", saved, "wav in /sdcard/Music" if saved else "nothing new in /sdcard/Music")
 
-            if tap_text("مشاركة", "Share"):
+            if tap_scrolling("مشاركة") or tap_scrolling("Share"):
                 time.sleep(4)
                 pkg = current_pkg()
                 step(out, "share", pkg != PKG and bool(pkg), f"chooser opened: {pkg or 'none'}")
