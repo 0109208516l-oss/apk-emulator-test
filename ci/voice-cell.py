@@ -319,7 +319,9 @@ def pick_file(out, pick_name):
             return True, "picked " + (f["text"] or pick_name)
 
         tapped = False
-        for label in ("Downloads", "التنزيلات", "Audio", "الصوت"):
+        empty = find(nodes, "No items", "لا توجد عناصر")
+        order = ("Audio", "الصوت", "Downloads", "التنزيلات") if empty else ("Downloads", "التنزيلات", "Audio", "الصوت")
+        for label in order:
             n = find(nodes, label)
             if n:
                 tap(n["x"], n["y"]); time.sleep(2); tapped = True; break
