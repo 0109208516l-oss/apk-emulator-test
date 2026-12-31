@@ -253,7 +253,7 @@ def screen_hash():
     return len(out), hash(out[:4000])
 
 
-def check_playing(seconds=12):
+def check_playing(seconds=6):
     """Playing shows either the إيقاف label on the button or a moving clock."""
     end = time.time() + seconds
     while time.time() < end:
@@ -299,7 +299,7 @@ def pick_file(out, pick_name):
 
     trace = open(os.path.join(out, "picker.txt"), "w")
     roots_tapped = 0
-    for attempt in range(12):
+    for attempt in range(8):
         nodes = dump()
         texts = [f"{n['text']}|{n['desc']}|{n['cls']}" for n in nodes if n["text"] or n["desc"]]
         trace.write(f"--- attempt {attempt} pkg={current_pkg()}\n" + "\n".join(texts) + "\n")
@@ -381,7 +381,7 @@ def drive(out, sdk, pick_name):
     if ok:
         ready = None
         alert = None
-        end = time.time() + 150
+        end = time.time() + 90
         while time.time() < end:
             scroll_top()
             nodes = dump()
@@ -401,7 +401,7 @@ def drive(out, sdk, pick_name):
         elif alert:
             step(out, "pick-audio", False, detail + f", app refused the file: {alert['text'] or alert['desc']}")
         else:
-            step(out, "pick-audio", False, detail + ", clip never became ready in 150 s")
+            step(out, "pick-audio", False, detail + ", clip never became ready in 90 s")
     else:
         step(out, "pick-audio", False, detail)
 
@@ -479,7 +479,7 @@ def drive(out, sdk, pick_name):
         log("generate blocked by the app: " + (why["text"] or why["desc"]))
     if tap_scrolling("طلّع الصوت") or tap_scrolling("حوّل لصوتها"):
         got = None
-        end = time.time() + 180
+        end = time.time() + 90
         while time.time() < end:
             nodes = dump()
             if find(nodes, "اتحفظ") or find(nodes, "جرّب تاني") or find(nodes, "مش قادر"):
@@ -489,7 +489,7 @@ def drive(out, sdk, pick_name):
                 got = "result"
                 break
             time.sleep(3)
-        step(out, "generate", got is not None, f"generate -> {got or 'no answer in 180 s'}")
+        step(out, "generate", got is not None, f"generate -> {got or 'no answer in 90 s'}")
 
         if got == "result":
             playing = check_playing(12)
