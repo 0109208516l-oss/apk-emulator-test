@@ -1,0 +1,55 @@
+name: diag-verify
+
+# Verifies the two rebuilt APKs: حبيبتي 1.4 (com.amr.habibti) and حساب أرقام 1.1
+# (com.man.numocr). Installs, launches, drives one real interaction, screenshots.
+on:
+  workflow_dispatch:
+
+jobs:
+  cell:
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 30, label: habibti-1.4-api30, apk: apks/habibti-1.4.apk, mode: chip }
+          - { api: 35, label: habibti-1.4-api35, apk: apks/habibti-1.4.apk, mode: chip }
+          - { api: 28, label: habibti-1.4-api28, apk: apks/habibti-1.4.apk, mode: chip }
+          - { api: 35, label: hisabarqam-1.1-api35, apk: apks/hisabarqam-1.1.apk, mode: picker }
+          - { api: 30, label: hisabarqam-1.1-api30, apk: apks/hisabarqam-1.1.apk, mode: launch }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install, launch and drive
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.api >= 32 && 'google_apis' || 'default' }}
+          arch: x86_64
+          profile: pixel_5
+          ram-size: 2048M
+          heap-size: 256M
+          cores: 2
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            cp ci/receipt-test.png /tmp/receipt-test.png
+            bash ci/diag2.sh "${{ matrix.apk }}" "${{ matrix.label }}" "${{ matrix.mode }}"
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-${{ matrix.label }}
+          path: /tmp/diag
+          if-no-files-found: warn
+          retention-days: 14
