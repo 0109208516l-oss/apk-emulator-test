@@ -172,6 +172,7 @@ def main():
     adb("logcat", "-c")
 
     # make sure the Arabic keyboard is the active IME
+    adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
     adb("shell", "ime", "enable", "com.android.adbkeyboard/.AdbIME")
     adb("shell", "ime", "set", "com.android.adbkeyboard/.AdbIME")
     ime = adb("shell", "settings", "get", "secure", "default_input_method").strip()
@@ -238,11 +239,13 @@ def main():
             tap(field["x"] if field else 540, field["y"] if field else 900)
             time.sleep(2)
         if attempt == 2 and not ime_ready():
-            adb("shell", "ime", "enable", "com.android.adbkeyboard/.AdbIME")
+            adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
+    adb("shell", "ime", "enable", "com.android.adbkeyboard/.AdbIME")
             adb("shell", "ime", "set", "com.android.adbkeyboard/.AdbIME")
             time.sleep(2)
             tap(field["x"] if field else 540, field["y"] if field else 900)
             time.sleep(2)
+        adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
         type_text(text)
         time.sleep(4)
         c = counter_now()

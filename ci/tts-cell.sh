@@ -51,6 +51,8 @@ adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 # Arabic-capable input for the test only
 curl -sSL --retry 3 -m 120 -o /tmp/adbkb.apk https://github.com/senzhk/ADBKeyBoard/raw/master/ADBKeyboard.apk
 adb install -r -g /tmp/adbkb.apk > "$OUT/adbkb-install.txt" 2>&1 || true
+adb shell settings put secure show_ime_with_hard_keyboard 1 >/dev/null 2>&1 || true
+adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell ime enable com.android.adbkeyboard/.AdbIME >/dev/null 2>&1 || true
 adb shell ime set com.android.adbkeyboard/.AdbIME >/dev/null 2>&1 || true
 
