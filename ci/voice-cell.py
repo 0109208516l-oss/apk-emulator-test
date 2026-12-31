@@ -189,6 +189,43 @@ def makewav(path, seconds):
         w.writeframes(bytes(frames))
 
 
+
+def focus_app():
+    """Make sure the app, not the picker or the launcher, is in front."""
+    pkg = current_pkg()
+    if pkg == PKG:
+        return True
+    if any(p in pkg for p in PICKERS):
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(2)
+        return current_pkg() == PKG
+    adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
+    time.sleep(4)
+    return current_pkg() == PKG
+
+
+def ensure_text_mode():
+    """The text panel must be the one on screen before the rest of the pass."""
+    for _ in range(4):
+        nodes = dump()
+        if find(nodes, "اكتب هنا"):
+            return True
+        if not tap_text("اكتب الكلام"):
+            return False
+        time.sleep(2)
+    return bool(find(dump(), "اكتب هنا"))
+
+
+def ensure_top():
+    """Scroll the page to the top so the numbered cards are where we expect."""
+    for _ in range(4):
+        nodes = dump()
+        if find(nodes, "المقطع الصوتي"):
+            return True
+        swipe_down()
+    return False
+
+
 # ---------------------------------------------------------------- picker
 def pick_file(out, pick_name):
     """Open the picker, walk whatever it shows, and choose our file."""
@@ -205,7 +242,12 @@ def pick_file(out, pick_name):
         f = find(nodes, pick_name)
         if f:
             tap(f["x"], f["y"])
-            time.sleep(4)
+            time.sleep(3)
+            for _ in range(12):
+                if current_pkg() == PKG:
+                    break
+                time.sleep(1)
+            time.sleep(2)
             return True, "picked " + pick_name
         # a folder the file lives in, in any language this image ships
         for label in ("Downloads", "التنزيلات", "Audio", "الصوت"):
@@ -238,33 +280,63 @@ def drive(out, sdk, pick_name):
     # 1 - home painted
     home = wait_for(["المقطع الصوتي", "صوت"], timeout=90)
     step(out, "launch", bool(home), "home screen painted" if home else "no home text after 90 s")
+    focus_app()
+    ensure_text_mode()
 
     # 2 - both modes
     if tap_text("سجّل جملتك"):
-        conv = wait_for(["اختار ملف", "سجّل دلوقتي"], timeout=15)
+        conv = wait_for(["اختار ملف", "سجّل دلوقتي"], timeout=20)
         step(out, "mode-convert", bool(conv), "convert panel rendered" if conv else "convert panel did not render")
-        tap_text("اكتب الكلام")
+        back = ensure_text_mode()
+        if not back:
+            step(out, "mode-back-to-text", False, "could not get back to the text panel")
     else:
         step(out, "mode-convert", False, "mode switch not found")
 
     # 3 - advanced panel
-    if tap_text("إعدادات"):
-        panel = wait_for(["السرعة", "سرعة"], timeout=10) or find(dump(), cls="SeekBar")
-        step(out, "advanced-panel", bool(panel), "speed control visible" if panel else "panel opened but no speed control")
-        tap_text("إعدادات")
-    else:
-        step(out, "advanced-panel", False, "advanced summary not found")
+    ok_adv = False
+    for _ in range(3):
+        if tap_text("إعدادات"):
+            panel = wait_for(["السرعة", "سرعة"], timeout=12) or find(dump(), cls="SeekBar")
+            if panel:
+                ok_adv = True
+                step(out, "advanced-panel", True, "speed control visible")
+                tap_text("إعدادات")
+                break
+        time.sleep(2)
+    if not ok_adv:
+        step(out, "advanced-panel", False, "advanced summary never opened")
 
     # 4 - the picker (the button sits at the top of the page)
-    scroll_top()
+    focus_app()
+    ensure_text_mode()
+    ensure_top()
     ok, detail = pick_file(out, pick_name)
     if ok:
-        ready = wait_for(["تغيير"], timeout=120)
-        step(out, "pick-audio", bool(ready), detail if ready else detail + ", but the clip never became ready")
+        ready = None
+        alert = None
+        end = time.time() + 150
+        while time.time() < end:
+            nodes = dump()
+            if find(nodes, "تغيير"):
+                ready = True
+                break
+            alert = find(nodes, "مش قادر", "المقطع قصير", "مش مدعومة", "جرّب تختار")
+            if alert:
+                break
+            time.sleep(3)
+        if ready:
+            step(out, "pick-audio", True, detail + ", clip ready")
+        elif alert:
+            step(out, "pick-audio", False, detail + f", app refused the file: {alert['text'] or alert['desc']}")
+        else:
+            step(out, "pick-audio", False, detail + ", clip never became ready in 150 s")
     else:
         step(out, "pick-audio", False, detail)
 
     # 5 - play the reference clip
+    focus_app()
+    ensure_text_mode()
     if tap_text("سماع المقطع"):
         time.sleep(3)
         state = adb("shell", "dumpsys", "media_session")
@@ -275,6 +347,7 @@ def drive(out, sdk, pick_name):
         step(out, "play-reference", False, "play-clip button not found")
 
     # 6 - record
+    focus_app()
     if tap_text("سجّل دلوقتي"):
         time.sleep(2)
         n = find(dump(), "Allow", "السماح", "أثناء الاستخدام")
@@ -295,6 +368,8 @@ def drive(out, sdk, pick_name):
         step(out, "record", False, "record button not found")
 
     # 7 - typing
+    focus_app()
+    ensure_text_mode()
     typed = 0
     for placeholder, text in (("اكتب بالحرف", "s%sthis%sis%sthe%sreference"),
                               ("اكتب هنا", "s%shello%sfrom%sthe%smatrix")):
@@ -316,6 +391,7 @@ def drive(out, sdk, pick_name):
     step(out, "type-text", typed == 2, f"{typed}/2 fields typed into")
 
     # 8 - generate
+    focus_app()
     nodes = dump()
     why = find(nodes, "لسه محتاج", "محتاج المقطع")
     if why:
