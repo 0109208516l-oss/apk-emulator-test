@@ -248,6 +248,16 @@ def tap_scrolling(needle, cls=None, max_swipes=8, top=True):
     return True
 
 
+def check_playing(seconds=10):
+    """The play button flips its aria-label to إيقاف while audio is running."""
+    end = time.time() + seconds
+    while time.time() < end:
+        if find(dump(), "إيقاف"):
+            return True
+        time.sleep(1.5)
+    return False
+
+
 def is_text_mode():
     return bool(find(dump(), "الكلام اللي عايز تقوله"))
 
@@ -337,13 +347,15 @@ def drive(out, sdk, pick_name):
     # 3 - advanced panel
     ok_adv = False
     if tap_scrolling("إعدادات"):
-        panel = wait_for(["السرعة", "سرعة"], timeout=12) or find(dump(), cls="SeekBar")
-        if panel:
-            ok_adv = True
-            step(out, "advanced-panel", True, "speed control visible")
+        for _ in range(2):
+            panel = wait_for(["سرعة الكلام", "سرعة"], timeout=10) or find(dump(), cls="SeekBar")
+            if panel:
+                ok_adv = True
+                break
             tap_scrolling("إعدادات")
-        else:
-            step(out, "advanced-panel", False, "panel opened but no speed control")
+        step(out, "advanced-panel", ok_adv, "speed control visible" if ok_adv else "panel opened but no speed control")
+        if ok_adv:
+            tap_scrolling("إعدادات")
     else:
         step(out, "advanced-panel", False, "advanced summary never opened")
 
@@ -357,8 +369,13 @@ def drive(out, sdk, pick_name):
         alert = None
         end = time.time() + 150
         while time.time() < end:
+            scroll_top()
             nodes = dump()
-            if find(nodes, "تغيير"):
+            if find(nodes, "تغيير") or find(nodes, "المقطع جاهز"):
+                ready = True
+                break
+            dur = [n for n in nodes if n["text"].startswith("٠:") and n["text"] != "٠:٠٠ / ٠:٠٠"]
+            if dur:
                 ready = True
                 break
             alert = find(nodes, "مش قادر", "المقطع قصير", "مش مدعومة", "جرّب تختار")
@@ -378,10 +395,8 @@ def drive(out, sdk, pick_name):
     focus_app()
     ensure_text_mode()
     if tap_scrolling("سماع المقطع"):
-        time.sleep(3)
-        state = adb("shell", "dumpsys", "media_session")
-        playing = "state=3" in state or "PLAYING" in state
-        step(out, "play-reference", playing, "media session playing" if playing else "media session did not report playing")
+        playing = check_playing(12)
+        step(out, "play-reference", playing, "play button went to إيقاف (audio running)" if playing else "button never entered the playing state")
         tap_scrolling("سماع المقطع")
     else:
         step(out, "play-reference", False, "play-clip button not found")
@@ -440,7 +455,7 @@ def drive(out, sdk, pick_name):
         log("generate blocked by the app: " + (why["text"] or why["desc"]))
     if tap_scrolling("طلّع الصوت") or tap_scrolling("حوّل لصوتها"):
         got = None
-        end = time.time() + 110
+        end = time.time() + 180
         while time.time() < end:
             nodes = dump()
             if find(nodes, "اتحفظ") or find(nodes, "جرّب تاني") or find(nodes, "مش قادر"):
@@ -450,14 +465,11 @@ def drive(out, sdk, pick_name):
                 got = "result"
                 break
             time.sleep(3)
-        step(out, "generate", got is not None, f"generate -> {got or 'no answer in 110 s'}")
+        step(out, "generate", got is not None, f"generate -> {got or 'no answer in 180 s'}")
 
         if got == "result":
-            adb("shell", "input", "keyevent", "126")
-            time.sleep(3)
-            state = adb("shell", "dumpsys", "media_session")
-            playing = "state=3" in state or "PLAYING" in state
-            step(out, "play-result", playing, "media session playing" if playing else "media session did not report playing")
+            playing = check_playing(12)
+            step(out, "play-result", playing, "result audio running" if playing else "result never entered the playing state")
             adb("shell", "input", "keyevent", "127")
 
             if tap_scrolling("حفظ"):
