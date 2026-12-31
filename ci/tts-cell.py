@@ -118,11 +118,17 @@ def ar2num(s):
     return int(m.group(1)) if m else None
 
 
+STATUS_MARKS = ("بيقرأ…", "وقفت مؤقتًا", "خلصت القراءة", "مش شغالة", "مش متاح", "بيجهّز")
+
+
 def status_text(nodes):
     for n in nodes:
-        t = (n["text"] or "")
-        if "بيقرأ" in t or "وقفت مؤقتًا" in t or "خلصت القراءة" in t or "مش شغالة" in t or "مش متاح" in t or "بيجهّز" in t:
-            return t
+        t = (n["text"] or "").strip()
+        if len(t) > 60:
+            continue
+        for m in STATUS_MARKS:
+            if t.startswith(m) or t == m:
+                return t
     return ""
 
 
@@ -214,16 +220,42 @@ def main():
     step(out, "focus-textarea", True, "tapped the read textarea (%s)" % ("field found" if field else "by position"))
 
     text = (LECTURE * 3).strip()
-    type_text(text)
-    time.sleep(3)
+
+    def counter_now():
+        for n in dump():
+            t = (n["text"] or "")
+            if "حرف" in t and len(t) < 20:
+                return t
+        return ""
+
+    def ime_ready():
+        return "adbkeyboard" in (adb("shell", "settings", "get", "secure", "default_input_method") or "").lower()
+
+    typed = 0
+    for attempt in range(3):
+        if attempt == 1:
+            # field may not have taken focus the first time
+            tap(field["x"] if field else 540, field["y"] if field else 900)
+            time.sleep(2)
+        if attempt == 2 and not ime_ready():
+            adb("shell", "ime", "enable", "com.android.adbkeyboard/.AdbIME")
+            adb("shell", "ime", "set", "com.android.adbkeyboard/.AdbIME")
+            time.sleep(2)
+            tap(field["x"] if field else 540, field["y"] if field else 900)
+            time.sleep(2)
+        type_text(text)
+        time.sleep(4)
+        c = counter_now()
+        typed = ar2num(c) or 0
+        if typed > 100:
+            break
     adb("shell", "input", "keyevent", "111")  # hide the IME
     time.sleep(1)
-    nodes = dump()
-    counter = ""
-    for n in nodes:
-        if "حرف" in (n["text"] or ""):
-            counter = n["text"]
-    step(out, "typed-arabic", bool(counter), "counter: " + counter)
+    step(out, "typed-arabic", typed > 100, "counter says %s characters" % typed)
+
+    if typed <= 100:
+        json.dump({"steps": STEPS, "faults": FAULTS}, open(os.path.join(out, "result.json"), "w"), ensure_ascii=False)
+        return
 
     # start reading
     started = False

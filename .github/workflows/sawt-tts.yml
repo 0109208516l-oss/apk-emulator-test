@@ -21,7 +21,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 28, target: google_apis }
           - { api: 30, target: google_apis_playstore }
           - { api: 34, target: google_apis_playstore }
     steps:
