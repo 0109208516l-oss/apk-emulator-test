@@ -248,6 +248,11 @@ def tap_scrolling(needle, cls=None, max_swipes=8, top=True):
     return True
 
 
+def screen_hash():
+    out = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout
+    return len(out), hash(out[:4000])
+
+
 def check_playing(seconds=12):
     """Playing shows either the إيقاف label on the button or a moving clock."""
     end = time.time() + seconds
@@ -292,10 +297,16 @@ def pick_file(out, pick_name):
     if not any(p in pkg for p in PICKERS):
         return False, f"no document picker appeared (focus {pkg or 'unknown'})"
 
+    trace = open(os.path.join(out, "picker.txt"), "w")
     roots_tapped = 0
-    for attempt in range(10):
+    for attempt in range(12):
         nodes = dump()
-        f = find(nodes, pick_name)
+        texts = [f"{n['text']}|{n['desc']}|{n['cls']}" for n in nodes if n["text"] or n["desc"]]
+        trace.write(f"--- attempt {attempt} pkg={current_pkg()}\n" + "\n".join(texts) + "\n")
+        trace.flush()
+
+        # the file itself, whatever it is called
+        f = find(nodes, pick_name) or next((n for n in nodes if re.search(r"\.(wav|m4a|mp3)$", n["text"] or "")), None)
         if f:
             tap(f["x"], f["y"])
             time.sleep(3)
@@ -304,27 +315,25 @@ def pick_file(out, pick_name):
                     break
                 time.sleep(1)
             time.sleep(2)
-            return True, "picked " + pick_name
-        # a folder the file lives in, in any language this image ships
+            trace.write("picked\n"); trace.close()
+            return True, "picked " + (f["text"] or pick_name)
+
+        tapped = False
         for label in ("Downloads", "التنزيلات", "Audio", "الصوت"):
             n = find(nodes, label)
             if n:
-                tap(n["x"], n["y"])
-                time.sleep(2)
-                break
-        else:
-            # nothing useful: open the roots drawer, but only once in a row so
-            # the loop cannot toggle it shut again
+                tap(n["x"], n["y"]); time.sleep(2); tapped = True; break
+        if not tapped:
             roots = find(nodes, "Show roots", "إظهار الجذور", "Open from")
             if roots and roots_tapped < 3:
-                tap(roots["x"], roots["y"])
-                roots_tapped += 1
-                time.sleep(2)
+                tap(roots["x"], roots["y"]); roots_tapped += 1; time.sleep(2)
             else:
+                adb("shell", "input", "swipe", "540", "1400", "540", "700", "300")
                 time.sleep(2)
+    trace.write("gave up\n"); trace.close()
     adb("shell", "input", "keyevent", "4")
     time.sleep(2)
-    return False, "file never appeared in the picker"
+    return False, "file never appeared in the picker (see picker.txt)"
 
 
 # ---------------------------------------------------------------- pass
