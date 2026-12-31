@@ -52,7 +52,10 @@ if [ "$MODE" = "picker" ]; then
 fi
 
 adb shell am start -W -n "$pkg/$act" > "$OUT/launch.txt" 2>&1; tail -4 "$OUT/launch.txt"
-sleep 6; adb exec-out screencap -p > "$OUT/shot-1-launch.png"
+sleep 6
+# the immersive-mode bubble ("Viewing full screen") sits over the app's header: dismiss it
+tap_text "Got it" || tap_text "GOT IT" || true
+sleep 2; adb exec-out screencap -p > "$OUT/shot-1-launch.png"
 
 if [ "$MODE" = "chip" ]; then
   tap_text "عمرو" || true
