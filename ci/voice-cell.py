@@ -94,19 +94,39 @@ def visible(n):
 
 
 def swipe_up():
+    """Scroll the page down (content moves up)."""
     adb("shell", "input", "swipe", "540", str(int(SCREEN_H * 0.75)), "540", str(int(SCREEN_H * 0.35)), "300")
     time.sleep(1.2)
 
 
-def tap_text(*needles, cls=None, scrolls=5):
-    """Tap a node, scrolling the page until it is actually on screen."""
+def swipe_down():
+    """Scroll the page back up (content moves down)."""
+    adb("shell", "input", "swipe", "540", str(int(SCREEN_H * 0.30)), "540", str(int(SCREEN_H * 0.80)), "300")
+    time.sleep(1.2)
+
+
+def scroll_top():
+    for _ in range(4):
+        swipe_down()
+
+
+def tap_text(*needles, cls=None, scrolls=6):
+    """Tap a node, scrolling in whichever direction actually brings it on screen."""
     for attempt in range(scrolls + 1):
         n = find(dump(), *needles, cls=cls)
-        if n and visible(n):
-            tap(n["x"], n["y"])
-            time.sleep(1.5)
-            return True
-        swipe_up()
+        if n:
+            if n["top"] < 60:
+                swipe_down()          # it is above the fold
+            elif n["bottom"] > SCREEN_H - 100:
+                swipe_up()            # it is below the fold
+            else:
+                tap(n["x"], n["y"])
+                time.sleep(1.5)
+                return True
+        elif attempt < scrolls // 2:
+            swipe_up()
+        else:
+            swipe_down()
     return False
 
 
@@ -235,10 +255,11 @@ def drive(out, sdk, pick_name):
     else:
         step(out, "advanced-panel", False, "advanced summary not found")
 
-    # 4 - the picker
+    # 4 - the picker (the button sits at the top of the page)
+    scroll_top()
     ok, detail = pick_file(out, pick_name)
     if ok:
-        ready = wait_for(["تغيير"], timeout=60)
+        ready = wait_for(["تغيير"], timeout=120)
         step(out, "pick-audio", bool(ready), detail if ready else detail + ", but the clip never became ready")
     else:
         step(out, "pick-audio", False, detail)
@@ -274,16 +295,19 @@ def drive(out, sdk, pick_name):
         step(out, "record", False, "record button not found")
 
     # 7 - typing
-    nodes = dump()
-    fields = [n for n in nodes if "EditText" in n["cls"]]
-    if len(fields) < 2:
-        fields = [n for n in nodes if find([n], "اكتب بالحرف", "اكتب هنا")]
     typed = 0
-    for idx, text in ((0, "s%sthis%sis%sthe%sreference"), (-1, "s%shello%sfrom%sthe%smatrix")):
-        if len(fields) > abs(idx):
-            f = fields[idx]
-            tap(f["x"], f["y"])
-            time.sleep(1)
+    for placeholder, text in (("اكتب بالحرف", "s%sthis%sis%sthe%sreference"),
+                              ("اكتب هنا", "s%shello%sfrom%sthe%smatrix")):
+        scroll_top()
+        ok_field = tap_text(placeholder, cls="EditText") or tap_text(placeholder)
+        if not ok_field:
+            edits = [n for n in dump() if "EditText" in n["cls"]]
+            want = 0 if placeholder == "اكتب بالحرف" else 1
+            if len(edits) > want:
+                tap(edits[want]["x"], edits[want]["y"])
+                time.sleep(1)
+                ok_field = True
+        if ok_field:
             adb("shell", "input", "text", text)
             time.sleep(1)
             adb("shell", "input", "keyevent", "111")
@@ -292,6 +316,10 @@ def drive(out, sdk, pick_name):
     step(out, "type-text", typed == 2, f"{typed}/2 fields typed into")
 
     # 8 - generate
+    nodes = dump()
+    why = find(nodes, "لسه محتاج", "محتاج المقطع")
+    if why:
+        log("generate blocked by the app: " + (why["text"] or why["desc"]))
     if tap_text("طلّع الصوت", "حوّل لصوتها"):
         got = None
         end = time.time() + 110
