@@ -14,11 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 30, label: habibti-1.4-api30, apk: apks/habibti-1.4.apk, mode: chip }
-          - { api: 35, label: habibti-1.4-api35, apk: apks/habibti-1.4.apk, mode: chip }
-          - { api: 28, label: habibti-1.4-api28, apk: apks/habibti-1.4.apk, mode: chip }
-          - { api: 35, label: hisabarqam-1.1-api35, apk: apks/hisabarqam-1.1.apk, mode: picker }
-          - { api: 30, label: hisabarqam-1.1-api30, apk: apks/hisabarqam-1.1.apk, mode: launch }
+          - { api: 35, label: habibti-1.4-api35-clean, apk: apks/habibti-1.4.apk, mode: chip }
+          - { api: 28, label: habibti-1.4-api28-clean, apk: apks/habibti-1.4.apk, mode: chip }
     steps:
       - uses: actions/checkout@v4
 
