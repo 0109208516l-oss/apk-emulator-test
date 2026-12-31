@@ -248,12 +248,17 @@ def tap_scrolling(needle, cls=None, max_swipes=8, top=True):
     return True
 
 
-def check_playing(seconds=10):
-    """The play button flips its aria-label to إيقاف while audio is running."""
+def check_playing(seconds=12):
+    """Playing shows either the إيقاف label on the button or a moving clock."""
     end = time.time() + seconds
     while time.time() < end:
-        if find(dump(), "إيقاف"):
+        nodes = dump()
+        if find(nodes, "إيقاف"):
             return True
+        for n in nodes:
+            txt = n["text"]
+            if "/" in txt and txt.strip().startswith(("٠:٠", "0:0")) and not txt.strip().startswith(("٠:٠٠ / ٠:٠٠", "0:00 / 0:00")):
+                return True
         time.sleep(1.5)
     return False
 
@@ -403,13 +408,23 @@ def drive(out, sdk, pick_name):
 
     # 6 - record
     focus_app()
-    if tap_scrolling("سجّل دلوقتي", cls="Button") or tap_scrolling("سجّل دلوقتي"):
+    scroll_top()
+    rec_btn = None
+    for _ in range(6):
+        nodes = dump()
+        cands = [n for n in nodes if "سجّل دلوقتي" in (n["text"] + " " + n["desc"])]
+        if cands:
+            rec_btn = cands[0]
+            break
+        swipe_up()
+    if rec_btn:
+        tap(rec_btn["x"], rec_btn["y"])
         time.sleep(2)
         n = find(dump(), "Allow", "السماح", "أثناء الاستخدام")
         if n:
             tap(n["x"], n["y"])
             time.sleep(2)
-        rec = wait_for(["إيقاف التسجيل"], timeout=10)
+        rec = wait_for(["إيقاف التسجيل"], timeout=12)
         if rec:
             time.sleep(2)
             tap(rec["x"], rec["y"])
