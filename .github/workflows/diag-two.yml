@@ -1,0 +1,71 @@
+name: diag-two
+
+# Diagnose حبيبتي (com.amr.habibti) and حساب أرقام (com.man.numocr) on the
+# Android versions his phone runs (Vivo Y29s = Android 15 / API 35), plus
+# older baselines. Installs, launches, screenshots at 5s / 10s / 18s (the
+# wrapper's watchdog fires at 12s), and keeps the full logcat, the WebView
+# console, the UI tree and any crash file the app wrote.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cell:
+    name: ${{ matrix.label }}-api${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 35, label: habibti-35 }
+          - { api: 34, label: habibti-34 }
+          - { api: 30, label: habibti-30 }
+          - { api: 35, label: hisabarqam-35 }
+          - { api: 35, label: hisabarqam-fixed-35 }
+          - { api: 30, label: hisabarqam-30 }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Pick the APK
+        id: pick
+        run: |
+          case "${{ matrix.label }}" in
+            habibti*) APK="apks/habibti-1.3.apk" ;;
+            hisabarqam-fixed*) APK="hisabarqam-1.0-fixed (2).apk" ;;
+            *) APK="apks/hisabarqam-1.0.apk" ;;
+          esac
+          echo "apk=$APK" >> "$GITHUB_OUTPUT"
+
+      - name: Install, launch and capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.api >= 32 && 'google_apis' || 'default' }}
+          arch: x86_64
+          profile: pixel_5
+          ram-size: 2048M
+          heap-size: 256M
+          cores: 2
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            bash ci/diag.sh "${{ steps.pick.outputs.apk }}" "${{ matrix.label }}"
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diag-${{ matrix.label }}
+          path: /tmp/diag
+          if-no-files-found: warn
+          retention-days: 14
