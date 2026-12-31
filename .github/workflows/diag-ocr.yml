@@ -1,0 +1,39 @@
+name: diag-ocr
+on:
+  workflow_dispatch:
+jobs:
+  cell:
+    name: hisabarqam-ocr-api35
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Drive the OCR
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          ram-size: 2048M
+          heap-size: 256M
+          cores: 2
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            cp ci/receipt-test.png /tmp/receipt-test.png
+            bash ci/ocr.sh apks/hisabarqam-1.1.apk hisabarqam-ocr-api35
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocr-hisabarqam-api35
+          path: /tmp/diag
+          if-no-files-found: warn
+          retention-days: 14
