@@ -125,8 +125,8 @@ RENDERED=0
 for i in $(seq 1 30); do
   sleep 3
   adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
-  TXT=$(adb shell cat /sdcard/ui.xml 2>/dev/null | grep -c 'text="[^"]' || true)
-  if [ "${TXT:-0}" -gt 1 ] 2>/dev/null; then RENDERED=$((i*3)); break; fi
+  TXT=$(adb shell cat /sdcard/ui.xml 2>/dev/null | grep -o 'text="[^"]' | wc -l || true)
+  if [ "${TXT:-0}" -gt 0 ] 2>/dev/null; then RENDERED=$((i*3)); break; fi
 done
 echo "first_paint_after_s=$RENDERED" >> "$OUT/device.txt"
 [ "$RENDERED" = "0" ] && note "no text on screen after 90 s"
