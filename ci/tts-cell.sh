@@ -37,9 +37,11 @@ done
 SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 WEBVIEW=$(adb shell dumpsys package com.google.android.webview 2>/dev/null | grep -m1 versionName | tr -d '\r')
 TTSAPP=$(adb shell pm list packages 2>/dev/null | grep -iE 'tts|pico|svox' | tr '\n' ' ')
+TTSSTATE=$(adb shell dumpsys package com.google.android.tts 2>/dev/null | grep -m1 -E 'enabled=|User 0' | tr -d '\r')
 {
   echo "sdk=$SDK"; echo "webview=$WEBVIEW"; echo "tts_packages=$TTSAPP"
   echo "model=$(adb shell getprop ro.product.model | tr -d '\r')"
+  echo "google_tts_state=$TTSSTATE"
   adb shell settings get secure tts_default_synth 2>/dev/null
 } > "$OUT/device.txt" 2>&1
 log "sdk=$SDK webview=${WEBVIEW:-?} tts=[$TTSAPP]"
@@ -51,6 +53,11 @@ adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 # Arabic-capable input for the test only
 curl -sSL --retry 3 -m 120 -o /tmp/adbkb.apk https://github.com/senzhk/ADBKeyBoard/raw/master/ADBKeyboard.apk
 adb install -r -g /tmp/adbkb.apk > "$OUT/adbkb-install.txt" 2>&1 || true
+# make sure a text-to-speech engine is actually available and is the default
+adb shell pm enable com.google.android.tts >/dev/null 2>&1 || true
+adb shell pm enable com.svox.pico >/dev/null 2>&1 || true
+adb shell settings put secure tts_default_synth com.google.android.tts >/dev/null 2>&1 || true
+adb shell settings put secure tts_default_rate 100 >/dev/null 2>&1 || true
 adb shell settings put secure show_ime_with_hard_keyboard 1 >/dev/null 2>&1 || true
 adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell ime enable com.android.adbkeyboard/.AdbIME >/dev/null 2>&1 || true
