@@ -133,8 +133,14 @@ def status_text(nodes):
 
 
 def type_text(text):
-    # ADBKeyboard is the only way to get Arabic into the field over adb
-    adb("shell", "am", "broadcast", "-a", "ADB_INPUT_TEXT", "--es", "msg", text, timeout=120)
+    # ADBKeyboard is the only way to get Arabic into the field over adb.
+    # ADB_INPUT_B64 avoids the adb shell mangling UTF-8 on the way in.
+    import base64
+    b64 = base64.b64encode(text.encode("utf-8")).decode("ascii")
+    out1 = adb("shell", "am", "broadcast", "-a", "ADB_INPUT_B64", "--es", "msg", b64, timeout=120)
+    if "result=0" not in out1:
+        out1 += " | " + adb("shell", "am", "broadcast", "-a", "ADB_INPUT_TEXT", "--es", "msg", text, timeout=120)
+    return out1
 
 
 LECTURE = (
@@ -217,6 +223,9 @@ def main():
     else:
         tap(found["x"], min(SCREEN_H - 200, found["y"] + 220))
     time.sleep(2)
+    imsdump = adb("shell", "dumpsys", "input_method")
+    with open(os.path.join(out, "ime.txt"), "w") as f:
+        f.write("\n".join(l for l in imsdump.splitlines() if "InputShown" in l or "ServedInputConnection" in l or "mCurMethodId" in l or "adbkeyboard" in l)[:4000])
     focused = "EditText" in (adb("shell", "dumpsys", "input_method") or "")
     step(out, "focus-textarea", True, "tapped the read textarea (%s)" % ("field found" if field else "by position"))
 
@@ -246,7 +255,9 @@ def main():
             tap(field["x"] if field else 540, field["y"] if field else 900)
             time.sleep(2)
         adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
-        type_text(text)
+        bcout = type_text(text)
+        with open(os.path.join(out, "broadcast-%d.txt" % attempt), "w") as f:
+            f.write(bcout or "")
         time.sleep(4)
         c = counter_now()
         typed = ar2num(c) or 0
