@@ -261,6 +261,12 @@ def main():
         time.sleep(4)
         c = counter_now()
         typed = ar2num(c) or 0
+        if typed <= 100:
+            # the counter span is not always exposed to uiautomator; read the field itself
+            for n in dump():
+                if "EditText" in n["cls"] and len(n["text"] or "") > 100:
+                    typed = len(n["text"])
+                    break
         if typed > 100:
             break
     adb("shell", "input", "keyevent", "111")  # hide the IME

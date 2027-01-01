@@ -54,7 +54,12 @@ adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 curl -sSL --retry 3 -m 120 -o /tmp/adbkb.apk https://github.com/senzhk/ADBKeyBoard/raw/master/ADBKeyboard.apk
 adb install -r -g /tmp/adbkb.apk > "$OUT/adbkb-install.txt" 2>&1 || true
 # make sure a text-to-speech engine is actually available and is the default
-adb shell pm enable com.google.android.tts >/dev/null 2>&1 || true
+adb shell pm enable --user 0 com.google.android.tts >/dev/null 2>&1 || true
+# opening the system TTS settings forces the engine service to bind once
+adb shell am start -a com.android.settings.TTS_SETTINGS >/dev/null 2>&1 || true
+sleep 6
+adb shell input keyevent 4 >/dev/null 2>&1 || true
+adb shell settings put secure tts_default_synth com.google.android.tts >/dev/null 2>&1 || true
 adb shell pm enable com.svox.pico >/dev/null 2>&1 || true
 adb shell settings put secure tts_default_synth com.google.android.tts >/dev/null 2>&1 || true
 adb shell settings put secure tts_default_rate 100 >/dev/null 2>&1 || true
